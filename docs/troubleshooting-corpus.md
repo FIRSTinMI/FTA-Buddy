@@ -68,7 +68,7 @@ Rules:
 - Say what you saw, not what you assume. "The DS log showed voltage collapsing" beats "the battery was probably bad".
 - Numbers with units are fine (70 A, 12 V, 20 ms). A bare three to five digit number will be redacted to `####`, so write `100%` rather than `100 percent`. Years survive in a date context ("in 2027", "the 2027 season", "September 2026"); a year on its own does not.
 
-Then run `bun run corpus:notes`. The folder is the source of truth: the loader replaces the whole `note` source, so deleting a file removes it from search.
+Then run `bun run corpus:notes`. The folder is the source of truth: the loader replaces every `note:` row, so deleting a file removes it from search. The `distill:` summaries share the source and stay.
 
 ## The redaction rule
 

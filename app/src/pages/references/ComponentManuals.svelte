@@ -4,6 +4,7 @@
 
 	let openState = $state({
 		radio: false,
+		systemcore: false,
 		roborio: false,
 		sparkmax: false,
 		sparkflex: false,
@@ -23,6 +24,7 @@
 
 	$effect(() => {
 		if (openState.radio) loadedState.radio = true;
+		if (openState.systemcore) loadedState.systemcore = true;
 		if (openState.roborio) loadedState.roborio = true;
 		if (openState.sparkmax) loadedState.sparkmax = true;
 		if (openState.sparkflex) loadedState.sparkflex = true;
@@ -40,6 +42,7 @@
 		// Once the page is loaded, wait 100ms, then generate the QR codes
 		await new Promise((r) => setTimeout(r, 100));
 		loadedState.radio = true;
+		loadedState.systemcore = true;
 		loadedState.roborio = true;
 		loadedState.sparkmax = true;
 		loadedState.sparkflex = true;
@@ -71,9 +74,25 @@
 				{/if}
 			</AccordionItem>
 
+			<AccordionItem class="text-black dark:text-white" bind:open={openState.systemcore}>
+				{#snippet header()}
+					<span class="font-bold">SystemCore</span>
+				{/snippet}
+				{#if openState.systemcore === true || loadedState.systemcore === true}
+					<a
+						href="https://docs.wpilib.org/en/latest/docs/software/systemcore-info/systemcore-introduction.html"
+						target="_blank"
+						><QrCode
+							value="https://docs.wpilib.org/en/latest/docs/software/systemcore-info/systemcore-introduction.html"
+							padding={12}
+						/></a
+					>
+				{/if}
+			</AccordionItem>
+
 			<AccordionItem class="text-black dark:text-white" bind:open={openState.roborio}>
 				{#snippet header()}
-					<span class="font-bold">roboRio 2</span>
+					<span class="font-bold">roboRIO 2</span>
 				{/snippet}
 				{#if openState.roborio === true || loadedState.roborio === true}
 					<a

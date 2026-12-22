@@ -1,14 +1,14 @@
 {
 	"id": "field-connection",
 	"title": "Robot won't connect on the field",
-	"summary": "Driver Station to FMS, radio link, roboRIO link. Work left to right on the field monitor.",
+	"summary": "Driver Station to FMS, radio link, SystemCore or roboRIO link. Work left to right on the field monitor.",
 	"start": "start",
 	"nodes": {
 		"start": {
 			"kind": "question",
 			"id": "start",
 			"question": "Look at the field monitor, left to right. What is the first thing that is not green?",
-			"help": "The DS reports every status. The radio cannot show linked until the DS is linked, and the RIO cannot show linked until the radio is.",
+			"help": "The DS reports every status. The radio cannot show linked until the DS is linked, and the SystemCore or RIO cannot show linked until the radio is.",
 			"options": [
 				{
 					"label": "Driver station (DS)",
@@ -19,8 +19,8 @@
 					"next": "radio-lights"
 				},
 				{
-					"label": "roboRIO (RIO)",
-					"next": "rio-lights"
+					"label": "SystemCore or roboRIO (RIO)",
+					"next": "controller"
 				},
 				{
 					"label": "All green but No Code",
@@ -216,7 +216,7 @@
 			"id": "radio-no-power",
 			"title": "Radio has no power",
 			"steps": [
-				"Confirm the robot is on. Check the roboRIO Power light is green.",
+				"Confirm the robot is on. Check the SystemCore or roboRIO Power light is green.",
 				"Find the PDH or PDP channel that feeds the radio. Check the fuse or breaker is seated and the channel LED is not red.",
 				"PoE power only works on the radio's RIO port. If PoE is the source, make sure it is in the RIO port, not AUX1, AUX2, or DS.",
 				"If PoE: check the injector orientation. On the orange REV injector the male end plugs into the radio. On the black Vivid injector the female end takes the PoE, with a cable from there to the radio's RIO port.",
@@ -324,6 +324,25 @@
 				}
 			],
 			"escalate": true
+		},
+		"controller": {
+			"kind": "question",
+			"id": "controller",
+			"question": "Which controller is on the robot?",
+			"help": "SystemCore has a small screen. 2027 season robots use it.",
+			"options": [
+				{
+					"label": "SystemCore",
+					"to": {
+						"tree": "systemcore",
+						"node": "start"
+					}
+				},
+				{
+					"label": "roboRIO",
+					"next": "rio-lights"
+				}
+			]
 		},
 		"rio-lights": {
 			"kind": "question",

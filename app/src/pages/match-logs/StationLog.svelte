@@ -4,6 +4,7 @@
 	import QrCode from "svelte-qrcode";
 	import { MCS_LOOKUP_TABLE } from "../../../../shared/constants";
 	import { formatTimeNoAgo, formatTimeShortNoAgoSeconds } from "../../../../shared/formatTime";
+	import { autoEventLabel } from "../../../../shared/issue-severity";
 	import type { FMSLogFrame, ROBOT } from "../../../../shared/types";
 	import LogGraph from "../../components/LogGraph.svelte";
 	import TeamLogEvents from "../../components/uploads/TeamLogEvents.svelte";
@@ -58,7 +59,7 @@
 	const FMS_COLUMNS: { field: keyof FMSLogFrame; name: string }[] = [
 		{ field: "dsLinkActive", name: "DS" },
 		{ field: "radioLink", name: "Radio" },
-		{ field: "rioLink", name: "RIO" },
+		{ field: "rioLink", name: "SC/RIO" },
 		{ field: "linkActive", name: "Code" },
 		{ field: "enabled", name: "Status" },
 		{ field: "battery", name: "Battery" },
@@ -508,7 +509,7 @@
 						onclick={() => logGraph?.zoomToRange(logEvent.startIndex, logEvent.endIndex)}
 					>
 						<Alert class="text-left" color={analysisEventColors[logEvent.issue]} border>
-							<span class="font-medium">{logEvent.issue}</span>
+							<span class="font-medium">{autoEventLabel(logEvent.issue)}</span>
 							Started at {logEvent.startTime}s lasting {formatTimeShortNoAgoSeconds(
 								logEvent.duration * 1000,
 							)}

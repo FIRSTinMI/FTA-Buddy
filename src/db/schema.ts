@@ -24,6 +24,7 @@ import type {
 	PowerAlertSettings,
 	SlowWarningSettings,
 } from "../../shared/types";
+import type { NotificationCategory } from "../../shared/notifications";
 export const roleEnum = pgEnum("role", ["FTA", "FTAA", "CSA", "RI", "System", "Scorekeeper"]);
 
 export const users = pgTable(
@@ -73,6 +74,8 @@ export const events = pgTable("events", {
 	notepadOnly: boolean("notepadOnly").notNull().default(false),
 	playoffMode: boolean("playoffMode").notNull().default(false),
 	powerMonitoring: boolean("powerMonitoring").notNull().default(false),
+	/** Admin switch: false stops every extension on this event (see src/util/event-extensions.ts). */
+	extensionsEnabled: boolean("extensionsEnabled").notNull().default(true),
 	powerAlertSettings: jsonb("powerAlertSettings").$type<Partial<PowerAlertSettings>>().notNull().default({}),
 });
 
@@ -456,6 +459,8 @@ export const pushSubscriptions = pgTable("push_subscriptions", {
 	endpoint: text("endpoint").notNull(),
 	expirationTime: timestamp("expirationTime"),
 	keys: jsonb("keys").notNull(),
+	/** Category toggles from the device's settings; null means every category. */
+	categories: jsonb("categories").$type<Partial<Record<NotificationCategory, boolean>>>(),
 });
 
 // #region Troubleshooting (decision trees + chat assistant + knowledge corpus)
@@ -631,18 +636,6 @@ export const slackLinkTokens = pgTable("slack_link_tokens", {
 export const logLevelEnum = pgEnum("log_level", ["debug", "info", "warn", "error"]);
 
 /**
- * Persistent toggle for which app sections emit debug logs. The util reads
- * this through an in-memory cache (5s refresh) so calls on hot paths are
- * essentially free when disabled. Categories are arbitrary strings — call
- * sites can use whatever name fits and the admin page picks them up.
- */
-export const debugLogCategories = pgTable("debug_log_categories", {
-	category: varchar("category").primaryKey(),
-	enabled: boolean("enabled").notNull().default(false),
-	updated_at: timestamp("updated_at").notNull().defaultNow(),
-});
-
-/**
  * General-purpose debug log table. Capped at 100k rows by a background
  * pruner — old entries are deleted, not rotated. Filter by event_code,
  * category, level, time range, or free-text on message via the admin page.
@@ -662,6 +655,7 @@ export const debugLogs = pgTable(
 		index("debug_logs_timestamp_idx").on(t.timestamp.desc()),
 		index("debug_logs_event_timestamp_idx").on(t.event_code, t.timestamp.desc()),
 		index("debug_logs_category_timestamp_idx").on(t.category, t.timestamp.desc()),
+		index("debug_logs_level_timestamp_idx").on(t.level, t.timestamp.desc()),
 	],
 );
 

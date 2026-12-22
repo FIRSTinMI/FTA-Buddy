@@ -34,6 +34,11 @@ export const symptoms: readonly Symptom[] = [
 		tree: "power",
 	},
 	{ label: "Code will not deploy", detail: "Deploy fails from the team laptop in the pit.", tree: "code-deploy" },
+	{
+		label: "SystemCore lights look wrong, or it reboots",
+		detail: "Status red, no lights, DS cannot see it.",
+		tree: "systemcore",
+	},
 	{ label: "roboRIO lights look wrong", detail: "Status blinking, Power red or amber, Comm off.", tree: "roborio" },
 	{
 		label: "Radio lights look wrong, or no Wi-Fi in the pit",

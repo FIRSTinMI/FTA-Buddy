@@ -164,6 +164,22 @@
 											<td>10.TE.AM.1</td>
 										</tr>
 										<tr>
+											<td>SystemCore</td>
+											<td>10.TE.AM.2</td>
+										</tr>
+										<tr>
+											<td>SystemCore USB (Windows)</td>
+											<td>172.26.0.1</td>
+										</tr>
+										<tr>
+											<td>SystemCore USB (Mac, Linux)</td>
+											<td>172.27.0.1</td>
+										</tr>
+										<tr>
+											<td>SystemCore Name</td>
+											<td>robot.local</td>
+										</tr>
+										<tr>
 											<td>roboRIO</td>
 											<td>10.TE.AM.2</td>
 										</tr>

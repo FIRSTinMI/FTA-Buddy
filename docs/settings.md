@@ -83,7 +83,7 @@ Toggle between dark and light mode. Dark mode is on by default.
 
 ### Round Green Indicators
 
-Display the DS, Radio, and RIO status cells as circles instead of squares when green. On by default.
+Display the DS, Radio, and SC/RIO status cells as circles instead of squares when green. On by default.
 
 ### Missing Inspection Icon on Field Monitor
 

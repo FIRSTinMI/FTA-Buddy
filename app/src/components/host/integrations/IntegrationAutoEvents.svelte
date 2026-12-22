@@ -15,7 +15,7 @@
 	const ISSUE_LABELS: Record<AutoEventIssueType, string> = {
 		Bypassed: "Bypassed",
 		"Code disconnect": "Code Disconnect",
-		"RIO disconnect": "RIO Disconnect",
+		"RIO disconnect": "SystemCore/RIO Disconnect",
 		"Radio disconnect": "Radio Disconnect",
 		"DS disconnect": "DS Disconnect",
 		Brownout: "Brownout",

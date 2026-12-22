@@ -3,7 +3,7 @@ import { eventStore } from "../stores/event";
 import { settingsStore } from "../stores/settings";
 import { userStore } from "../stores/user";
 
-export const LATEST_EXTENSION_VERSION = "1.26.28";
+export const LATEST_EXTENSION_VERSION = "1.26.32";
 
 interface Version {
 	changelog?: string;
@@ -30,6 +30,94 @@ export function compareVersions(a: string, b: string): number {
 }
 
 export const VERSIONS: { [key: string]: Version } = {
+	"2.7.13.19": {
+		changelog: `
+        <h2 class="font-bold mt-2">Extension v1.26.32</h2>
+        <ul>
+        <li>Reports its own errors to the server so they can be diagnosed without a screen share</li>
+        </ul>
+        <h2 class="font-bold mt-2">Admin</h2>
+        <ul>
+        <li>Logs tab: Range filter, data on request, many more server events and integration payloads</li>
+        <li>Event cards: "FMS Notepad" chip, Auto events chip removed</li>
+        </ul>
+        `,
+	},
+	"2.7.13.18": {
+		changelog: `
+        <ul>
+        <li>Fixed being signed out of the installed app</li>
+        </ul>
+        `,
+	},
+	"2.7.13.17": {
+		changelog: `
+        <h2 class="font-bold mt-2">Extension v1.26.31</h2>
+        <ul>
+        <li>Needed for remote enable/disable and the admin per-event switch</li>
+        <li>Radio kiosk: the connect page keeps the kiosk's own spinner after Program; no "Programming" panel left on the success or waiting screens</li>
+        </ul>
+        `,
+	},
+	"2.7.13.16": {
+		changelog: `
+        <h2 class="font-bold mt-2">Admin dashboard</h2>
+        <ul>
+        <li>Events, Analytics and Logs tabs</li>
+        <li>Extension switch per event</li>
+        <li>Extensions can be enabled or disabled remotely</li>
+        </ul>
+        <h2 class="font-bold mt-2">Extension</h2>
+        <ul>
+        <li>Notice on the field monitor and event settings when an admin has switched extensions off</li>
+        <li>Keeps a once-a-minute connection so it can be managed while disabled</li>
+        </ul>
+        `,
+	},
+	"2.7.13.15": {
+		changelog: `
+        <h2 class="font-bold mt-2">FTC dashboard</h2>
+        <ul>
+        <li>Progress bars follow the BioBuzz playoff bracket</li>
+        <li>League meets without playoffs</li>
+        <li>Practice matches not counted</li>
+        </ul>
+        `,
+	},
+	"2.7.13.14": {
+		changelog: `
+        <h2 class="font-bold mt-2">FTC dashboard</h2>
+        <ul>
+        <li>League meets hidden unless "League meets" is checked</li>
+        <li>Faster first load</li>
+        </ul>
+        `,
+	},
+	"2.7.13.13": {},
+	"2.7.13.12": {
+		changelog: `
+        <h2 class="font-bold mt-2">Notepad</h2>
+        <ul>
+        <li>Type @ in a note reply to mention someone; they get a notification</li>
+        <li>iOS: push notifications no longer stop after a few</li>
+        </ul>
+        `,
+	},
+	"2.7.13.11": {
+		changelog: `
+        <h2 class="font-bold mt-2">Notepad</h2>
+        <ul>
+        <li>The feed shows every note by default, not only open ones</li>
+        </ul>
+        `,
+		// "Open" was the old default, so a saved "Open" is almost always the default, not a choice.
+		update: () => {
+			settingsStore.update((s) => {
+				if (s.supportFeedStatusFilter === "Open") s.supportFeedStatusFilter = "all";
+				return s;
+			});
+		},
+	},
 	"2.7.13.10": {
 		changelog: `
         <h2 class="font-bold mt-2">Extension v1.26.28</h2>

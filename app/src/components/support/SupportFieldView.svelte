@@ -830,7 +830,7 @@
 							: 'size-4 sm:size-6'} rounded-sm flex items-center justify-center text-black text-[9px] sm:text-[10px] font-bold shrink-0 {liveRobot.rio
 							? 'bg-green-500'
 							: 'bg-red-600'}"
-						title="RoboRIO: {liveRobot.rio
+						title="SystemCore/RIO: {liveRobot.rio
 							? liveRobot.code
 								? 'Code running'
 								: 'No code'

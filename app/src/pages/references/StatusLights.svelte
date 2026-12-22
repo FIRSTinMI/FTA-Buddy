@@ -43,8 +43,8 @@
 
 	const componentKeys = [
 		"radio",
-		"roborio",
 		"systemcore",
+		"roborio",
 		"revsparkmax",
 		"revsparkflex",
 		"revpowerdistributionhub",
@@ -433,18 +433,20 @@
 										<table>
 											<tbody>
 												<tr class="w-100 border-b-2 border-b-gray-600">
-													<td colspan="2" class="bold w-100 pt-2 pl-2">roboRIO Link (RIO)</td>
+													<td colspan="2" class="bold w-100 pt-2 pl-2"
+														>SystemCore or roboRIO link (RIO)</td
+													>
 												</tr>
 												<tr
 													class="w-100 border-b-2 border-b-gray-600"
 													use:tapHelp={"radio.valid-rio-connection"}
 												>
 													<td class="w-20 pl-8 pt-2"><span class="green led"></span> </td>
-													<td>Solid: roboRIO Ethernet link up</td>
+													<td>Solid: SystemCore or roboRIO Ethernet link up</td>
 												</tr>
 												<tr use:tapHelp={"radio.no-robot-radio-link"}>
 													<td class="w-20 pl-8 pt-2"><span class="black led"></span> </td>
-													<td>Off: no roboRIO link</td>
+													<td>Off: no SystemCore or roboRIO link</td>
 												</tr>
 											</tbody>
 										</table>
@@ -482,6 +484,175 @@
 						>
 					{/if}
 				</div>
+			</AccordionItem>
+
+			<!-- SystemCore -->
+			<AccordionItem class="text-black dark:text-white" bind:open={openState.systemcore}>
+				{#snippet header()}
+					<div class="flex flex-row items-center">
+						<button
+							onclick={(e) => {
+								e.stopPropagation();
+								enlarge("/references/components/images/systemcore-large.webp", "SystemCore");
+							}}
+							class="cursor-zoom-in rounded hover:ring-2 hover:ring-blue-400 transition"
+							title="Click to enlarge"
+						>
+							<img
+								src="/references/components/icons/systemcore.webp"
+								width="72px"
+								alt="SystemCore"
+								style="background-color: white;"
+								class="ml-2"
+							/>
+						</button>
+						<div class="ml-8">SystemCore</div>
+					</div>
+				{/snippet}
+
+				{#if openState.systemcore === true || loadedState.systemcore === true}
+					<div class="flex flex-col pl-1" style="max-width: 375px;">
+						<table cellpadding="5" cellspacing="0" class="text-black dark:text-white">
+							<tbody>
+								<tr class="border-2 border-gray-400">
+									<td>
+										<table>
+											<tbody>
+												<tr class="w-100 border-b-2 border-b-gray-600">
+													<td colspan="2" class="bold w-100 pt-2 pl-2">Power</td>
+												</tr>
+												<tr
+													class="w-100 border-b-2 border-b-gray-600"
+													use:tapHelp={"systemcore.power.ok"}
+												>
+													<td class="w-20 pl-8 pt-2"><span class="green led"></span> </td>
+													<td>Normal operation</td>
+												</tr>
+												<tr use:tapHelp={"systemcore.power.off"}>
+													<td class="w-20 pl-8 pt-2"><span class="black led"></span> </td>
+													<td>No power, or reverse polarity</td>
+												</tr>
+											</tbody>
+										</table>
+									</td>
+								</tr>
+
+								<tr class="border-2 border-gray-400">
+									<td>
+										<table>
+											<tbody>
+												<tr class="w-100 border-b-2 border-b-gray-600">
+													<td colspan="2" class="bold w-100 pt-2 pl-2">Mode</td>
+												</tr>
+												<tr
+													class="w-100 border-b-2 border-b-gray-600"
+													use:tapHelp={"systemcore.mode.disabled"}
+												>
+													<td class="w-20 pl-8 pt-2"><span class="yellow led"></span> </td>
+													<td>Robot on and disabled</td>
+												</tr>
+												<tr
+													class="w-100 border-b-2 border-b-gray-600"
+													use:tapHelp={"systemcore.mode.enabled"}
+												>
+													<td class="w-20 pl-8 pt-2"
+														><span
+															class={LEDToggleState["3Hz"] === true
+																? "yellow led"
+																: "black led"}
+														></span>
+													</td>
+													<td>Robot on and enabled</td>
+												</tr>
+												<tr use:tapHelp={"systemcore.mode.off"}>
+													<td class="w-20 pl-8 pt-2"><span class="black led"></span> </td>
+													<td>No power</td>
+												</tr>
+											</tbody>
+										</table>
+									</td>
+								</tr>
+
+								<tr class="border-2 border-gray-400">
+									<td>
+										<table>
+											<tbody>
+												<tr class="w-100 border-b-2 border-b-gray-600">
+													<td colspan="2" class="bold w-100 pt-2 pl-2">Status</td>
+												</tr>
+												<tr
+													class="w-100 border-b-2 border-b-gray-600"
+													use:tapHelp={"systemcore.status.ok"}
+												>
+													<td class="w-20 pl-8 pt-2"><span class="black led"></span> </td>
+													<td>No faults</td>
+												</tr>
+												<tr
+													class="w-100 border-b-2 border-b-gray-600"
+													use:tapHelp={"systemcore.status.solid"}
+												>
+													<td class="w-20 pl-8 pt-2"><span class="red led"></span> </td>
+													<td>Uncleared hardware fault, or display fault</td>
+												</tr>
+												<tr
+													class="w-100 border-b-2 border-b-gray-600"
+													use:tapHelp={"systemcore.status.slow-blink"}
+												>
+													<td class="w-20 pl-8 pt-2"
+														><span
+															class={LEDToggleState["1Hz"] === true
+																? "red led"
+																: "black led"}
+														></span>
+													</td>
+													<td>Slow blink: display hardware fault</td>
+												</tr>
+												<tr use:tapHelp={"systemcore.status.fast-blink"}>
+													<td class="w-20 pl-8 pt-2"
+														><span
+															class={LEDToggleState["8Hz"] === true
+																? "red led"
+																: "black led"}
+														></span>
+													</td>
+													<td>Fast blink: CAN bus down or missing, or brownout</td>
+												</tr>
+											</tbody>
+										</table>
+									</td>
+								</tr>
+
+								<tr class="border-2 border-gray-400">
+									<td>
+										<div class="bold pt-2 pl-2">OLED screen</div>
+										<p class="text-sm px-2 pb-2">
+											Shows IP addresses, team number, software version, active hardware faults, a
+											health box per CAN bus, and three boot spinners (network, robot code, USB
+											host). It dims after 10 seconds with no motion. Tap the unit to wake it.
+										</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<div class="flex flex-col place-self-end pt-2 text-sm">
+							<a
+								class="underline px-2 place-self-end"
+								href="https://downloads.limelightvision.io/documents/systemcore_specifications_june15_2025_alpha.pdf"
+								>Source: SystemCore spec sheet (LED Indicators)</a
+							>
+							<a
+								class="underline px-2 place-self-end"
+								href="https://github.com/LimelightVision/systemcore-os-public"
+								>Source: Systemcore OS release notes</a
+							>
+							<a
+								class="underline px-2 place-self-end"
+								href="https://frcdocs.readthedocs.io/en/latest/docs/hardware/hardware-basics/status-lights-ref.html"
+								>Source: WPILib 2027 status lights</a
+							>
+						</div>
+					</div>
+				{/if}
 			</AccordionItem>
 
 			<!-- RoboRIO -->
@@ -806,179 +977,6 @@
 								class="underline px-2 place-self-end"
 								href="https://knowledge.ni.com/KnowledgeArticleDetails?id=kA03q000000kOHkCAM&l=en-US"
 								>Source: NI, Status LED constantly flashing (roboRIO 1 vs 2.0)</a
-							>
-						</div>
-					</div>
-				{/if}
-			</AccordionItem>
-
-			<!-- SystemCore -->
-			<AccordionItem class="text-black dark:text-white" bind:open={openState.systemcore}>
-				{#snippet header()}
-					<div class="flex flex-row items-center">
-						<button
-							onclick={(e) => {
-								e.stopPropagation();
-								enlarge("/references/components/images/systemcore-large.webp", "SystemCore");
-							}}
-							class="cursor-zoom-in rounded hover:ring-2 hover:ring-blue-400 transition"
-							title="Click to enlarge"
-						>
-							<img
-								src="/references/components/icons/systemcore.webp"
-								width="72px"
-								alt="SystemCore"
-								style="background-color: white;"
-								class="ml-2"
-							/>
-						</button>
-						<div class="ml-8">SystemCore (2027, alpha)</div>
-					</div>
-				{/snippet}
-
-				{#if openState.systemcore === true || loadedState.systemcore === true}
-					<div class="flex flex-col pl-1" style="max-width: 375px;">
-						<p class="mb-2 rounded border border-amber-400 bg-amber-50 p-2 text-sm dark:bg-amber-950">
-							SystemCore is pre-release hardware. These codes come from the June 2025 alpha documentation
-							and will change before it ships.
-						</p>
-						<table cellpadding="5" cellspacing="0" class="text-black dark:text-white">
-							<tbody>
-								<tr class="border-2 border-gray-400">
-									<td>
-										<table>
-											<tbody>
-												<tr class="w-100 border-b-2 border-b-gray-600">
-													<td colspan="2" class="bold w-100 pt-2 pl-2">Power</td>
-												</tr>
-												<tr
-													class="w-100 border-b-2 border-b-gray-600"
-													use:tapHelp={"systemcore.power.ok"}
-												>
-													<td class="w-20 pl-8 pt-2"><span class="green led"></span> </td>
-													<td>Normal operation</td>
-												</tr>
-												<tr use:tapHelp={"systemcore.power.off"}>
-													<td class="w-20 pl-8 pt-2"><span class="black led"></span> </td>
-													<td>No power, or reverse polarity</td>
-												</tr>
-											</tbody>
-										</table>
-									</td>
-								</tr>
-
-								<tr class="border-2 border-gray-400">
-									<td>
-										<table>
-											<tbody>
-												<tr class="w-100 border-b-2 border-b-gray-600">
-													<td colspan="2" class="bold w-100 pt-2 pl-2">Mode</td>
-												</tr>
-												<tr
-													class="w-100 border-b-2 border-b-gray-600"
-													use:tapHelp={"systemcore.mode.disabled"}
-												>
-													<td class="w-20 pl-8 pt-2"><span class="yellow led"></span> </td>
-													<td>Robot on and disabled</td>
-												</tr>
-												<tr
-													class="w-100 border-b-2 border-b-gray-600"
-													use:tapHelp={"systemcore.mode.enabled"}
-												>
-													<td class="w-20 pl-8 pt-2"
-														><span
-															class={LEDToggleState["3Hz"] === true
-																? "yellow led"
-																: "black led"}
-														></span>
-													</td>
-													<td>Robot on and enabled</td>
-												</tr>
-												<tr use:tapHelp={"systemcore.mode.off"}>
-													<td class="w-20 pl-8 pt-2"><span class="black led"></span> </td>
-													<td>No power</td>
-												</tr>
-											</tbody>
-										</table>
-									</td>
-								</tr>
-
-								<tr class="border-2 border-gray-400">
-									<td>
-										<table>
-											<tbody>
-												<tr class="w-100 border-b-2 border-b-gray-600">
-													<td colspan="2" class="bold w-100 pt-2 pl-2">Status</td>
-												</tr>
-												<tr
-													class="w-100 border-b-2 border-b-gray-600"
-													use:tapHelp={"systemcore.status.ok"}
-												>
-													<td class="w-20 pl-8 pt-2"><span class="black led"></span> </td>
-													<td>No faults</td>
-												</tr>
-												<tr
-													class="w-100 border-b-2 border-b-gray-600"
-													use:tapHelp={"systemcore.status.solid"}
-												>
-													<td class="w-20 pl-8 pt-2"><span class="red led"></span> </td>
-													<td>Uncleared hardware fault, or display fault</td>
-												</tr>
-												<tr
-													class="w-100 border-b-2 border-b-gray-600"
-													use:tapHelp={"systemcore.status.slow-blink"}
-												>
-													<td class="w-20 pl-8 pt-2"
-														><span
-															class={LEDToggleState["1Hz"] === true
-																? "red led"
-																: "black led"}
-														></span>
-													</td>
-													<td>Slow blink: display hardware fault</td>
-												</tr>
-												<tr use:tapHelp={"systemcore.status.fast-blink"}>
-													<td class="w-20 pl-8 pt-2"
-														><span
-															class={LEDToggleState["8Hz"] === true
-																? "red led"
-																: "black led"}
-														></span>
-													</td>
-													<td>Fast blink: CAN bus down or missing, or brownout</td>
-												</tr>
-											</tbody>
-										</table>
-									</td>
-								</tr>
-
-								<tr class="border-2 border-gray-400">
-									<td>
-										<div class="bold pt-2 pl-2">OLED screen</div>
-										<p class="text-sm px-2 pb-2">
-											Shows IP addresses, team number, software version, active hardware faults, a
-											health box per CAN bus, and three boot spinners (network, robot code, USB
-											host). It dims after 10 seconds with no motion. Tap the unit to wake it.
-										</p>
-									</td>
-								</tr>
-							</tbody>
-						</table>
-						<div class="flex flex-col place-self-end pt-2 text-sm">
-							<a
-								class="underline px-2 place-self-end"
-								href="https://downloads.limelightvision.io/documents/systemcore_specifications_june15_2025_alpha.pdf"
-								>Source: SystemCore spec sheet (LED Indicators)</a
-							>
-							<a
-								class="underline px-2 place-self-end"
-								href="https://github.com/LimelightVision/systemcore-os-public"
-								>Source: Systemcore OS release notes</a
-							>
-							<a
-								class="underline px-2 place-self-end"
-								href="https://docs.wpilib.org/en/latest/docs/software/systemcore-info/systemcore-introduction.html"
-								>Source: WPILib Systemcore introduction</a
 							>
 						</div>
 					</div>
@@ -4887,8 +4885,8 @@
 				{/if}
 			</AccordionItem>
 
-			<!-- Archive: hardware that is no longer legal or no longer current. The roboRIO lands here once
-			     SystemCore takes over. Move the device's AccordionItem below this header to archive it. -->
+			<!-- Archive: hardware that is no longer legal or no longer current. The roboRIO stays in the
+			     main list, below SystemCore, while teams still run it. Move the device's AccordionItem below this header to archive it. -->
 			<br /> <br />
 			<h1 class="text-xl text-white" style="font-weight: bold">Archive</h1>
 

@@ -5,6 +5,7 @@
 		"wpilib": {
 			"name": "WPILib documentation (frc-docs)",
 			"base_url": "https://docs.wpilib.org/en/stable/",
+			"next_url": "https://docs.wpilib.org/en/latest/",
 			"index": "objects.inv (Sphinx inventory; the sitemap.xml only lists version roots)",
 			"robots": "https://docs.wpilib.org/robots.txt: User-agent: * Disallow: (empty) = allow everything. Sitemap lists only /en/stable/ and /en/latest/ roots.",
 			"license": "CC BY 4.0. Footer on every page: 'Copyright 2026, FIRST and other WPILib Contributors. This work is licensed under a Creative Commons Attribution 4.0 International License.' Repo license: https://github.com/wpilibsuite/wpilib-docs/blob/main/license.txt",
@@ -17,6 +18,9 @@
 				"docs/yearly-overview/",
 				"docs/software/driverstation/",
 				"docs/software/roborio-info/",
+				"docs/software/firstdriverstation/",
+				"docs/software/systemcore-info/",
+				"docs/zero-to-motion/",
 				"docs/software/can-devices/",
 				"docs/software/networktables/",
 				"docs/software/vscode-overview/",
@@ -26,7 +30,20 @@
 				"docs/software/wpilib-tools/roborio-team-number-setter/",
 				"docs/software/frc-glossary.html"
 			],
-			"expected_pages": "about 130 of 425 in the inventory"
+			"exclude": [
+				"docs/software/systemcore-info/roborio-brownouts.html",
+				"docs/software/systemcore-info/systemcore-web-dashboard.html"
+			],
+			"keep": [
+				"docs/software/roborio-info/",
+				"docs/software/driverstation/",
+				"docs/software/wpilib-tools/roborio-team-number-setter/",
+				"docs/networking/networking-introduction/roborio-network-troubleshooting.html",
+				"docs/hardware/hardware-basics/status-lights-ref.html",
+				"docs/zero-to-robot/step-2/frc-game-tools.html",
+				"docs/zero-to-robot/step-3/"
+			],
+			"expected_pages": "about 150 across the 2027 (latest) and 2026 (stable) sites"
 		},
 		"vivid": {
 			"name": "Vivid-Hosting VH-109 FRC radio docs",

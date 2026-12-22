@@ -2,10 +2,9 @@
     "manifest_version": 3,
     "name": "FTA Buddy",
     "description": "Enable the field monitor and notes sync for FTA Buddy app",
-    "version": "1.26.28",
+    "version": "1.26.32",
     "permissions": [
         "storage",
-        "scripting",
         "alarms"
     ],
     "host_permissions": [

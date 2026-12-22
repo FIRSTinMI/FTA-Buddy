@@ -82,8 +82,8 @@
 		{:else if step === 1}
 			<h2 class="font-bold">Monitor & Cycle Times</h2>
 			<p class="py-1">
-				Track real-time team connections, RIO status, and radio status. Warning icons highlight common problems
-				at a glance.
+				Track real-time team connections, SystemCore/RIO status, and radio status. Warning icons highlight
+				common problems at a glance.
 			</p>
 			<p class="py-1">
 				Cycle time data shows how quickly the field is turning matches. "C" is last cycle time, "T" is current
@@ -126,8 +126,8 @@
 			<h2 class="font-bold">Notepad Field View</h2>
 			<p class="py-1">
 				The <strong>Field</strong> view shows a card for each of the six teams on the field, organized by alliance.
-				Each card displays the team's notes and active match events, with live DS, radio, RIO, and code status indicators
-				when connected to the field monitor.
+				Each card displays the team's notes and active match events, with live DS, radio, SystemCore/RIO, and code
+				status indicators when connected to the field monitor.
 			</p>
 			<p class="py-1">
 				You can quickly create notes, view station logs, and dismiss or convert match events directly from each
@@ -139,15 +139,15 @@
 		{:else if step === 4}
 			<h2 class="font-bold">Match Logs & Auto-Detected Events</h2>
 			<p class="py-1">
-				Match logs show detailed per-team connection data including DS, radio, RIO, code status, battery
-				voltage, ping, bandwidth utilization, signal strength, and more. View interactive graphs, share links
-				with QR codes, and export to CSV.
+				Match logs show detailed per-team connection data including DS, radio, SystemCore/RIO, code status,
+				battery voltage, ping, bandwidth utilization, signal strength, and more. View interactive graphs, share
+				links with QR codes, and export to CSV.
 			</p>
 			<h2 class="font-bold py-1">Auto-Detected Events</h2>
 			<p class="py-1">
-				After each match, logs are automatically analyzed for issues such as code disconnects, RIO disconnects,
-				radio disconnects, DS disconnects, brownouts, ping spikes, sustained high ping, low signal, and high
-				bandwidth usage.
+				After each match, logs are automatically analyzed for issues such as code disconnects, SystemCore/RIO
+				disconnects, radio disconnects, DS disconnects, brownouts, ping spikes, sustained high ping, low signal,
+				and high bandwidth usage.
 			</p>
 			<p class="py-1">
 				Detected events appear in the Notepad feed alongside notes. You can <strong>dismiss</strong> events that

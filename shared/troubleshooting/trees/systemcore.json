@@ -1,0 +1,407 @@
+{
+	"id": "systemcore",
+	"title": "SystemCore",
+	"summary": "Status lights, screen, USB, network and Wi-Fi reachability, reboots, imaging.",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"kind": "question",
+			"id": "start",
+			"question": "Look at the SystemCore lights. What do you see?",
+			"help": "Three lights: Power, Mode, Status. Tap the unit to wake the screen. It shows the IP addresses and active faults.",
+			"options": [
+				{
+					"label": "No lights at all",
+					"next": "no-power",
+					"leds": [
+						{
+							"color": "black"
+						}
+					]
+				},
+				{
+					"label": "Status light solid red",
+					"next": "hardware-fault",
+					"leds": [
+						{
+							"color": "red"
+						}
+					]
+				},
+				{
+					"label": "Status light slow red blink",
+					"next": "display-fault",
+					"leds": [
+						{
+							"color": "red",
+							"blink": "1Hz"
+						}
+					]
+				},
+				{
+					"label": "Status light fast red blink",
+					"next": "can-or-brownout",
+					"leds": [
+						{
+							"color": "red",
+							"blink": "8Hz"
+						}
+					]
+				},
+				{
+					"label": "Power green, DS cannot see the robot",
+					"next": "reach",
+					"leds": [
+						{
+							"color": "green"
+						}
+					]
+				},
+				{
+					"label": "DS connects but shows no robot code",
+					"to": {
+						"tree": "code-deploy",
+						"node": "no-code-other"
+					}
+				},
+				{
+					"label": "It freezes or reboots by itself",
+					"next": "reboots"
+				}
+			]
+		},
+		"no-power": {
+			"kind": "leaf",
+			"id": "no-power",
+			"title": "SystemCore has no power",
+			"steps": [
+				"Confirm the main breaker is on and the PDH or PDP shows a status light.",
+				"Check polarity at the power connector. The input is protected, so reversed leads show as no lights.",
+				{
+					"kind": "check",
+					"text": "Is the Power light still off?",
+					"yes": "Continue.",
+					"no": "Problem solved."
+				},
+				"Check the power lead at the PDH or PDP, and its breaker or fuse. Swap the power cable.",
+				"Measure battery voltage at the connector. It needs battery voltage directly, not a regulator or a VRM.",
+				{
+					"kind": "check",
+					"text": "Is it still dark with battery voltage at the connector?",
+					"yes": "Swap the SystemCore. Set the team number and redeploy the code.",
+					"no": "Problem solved."
+				}
+			],
+			"links": [
+				{
+					"label": "SystemCore setup",
+					"url": "https://github.com/wpilibsuite/SystemcoreTesting"
+				}
+			],
+			"statusLights": [
+				{
+					"device": "systemcore",
+					"label": "SystemCore status lights"
+				}
+			],
+			"escalate": true
+		},
+		"hardware-fault": {
+			"kind": "leaf",
+			"id": "hardware-fault",
+			"title": "Solid red Status light: hardware fault",
+			"steps": [
+				"Read the screen. It names the fault.",
+				"Open the web dashboard at robot.local over USB or Wi-Fi. The faults panel in the header shows the name and count.",
+				"For an overcurrent on a port, unplug that device, check its wiring for a short, and plug it back in.",
+				"Power cycle to clear.",
+				{
+					"kind": "check",
+					"text": "Is the Status light still solid red with nothing plugged in?",
+					"yes": "Swap the SystemCore and report it in the SystemcoreTesting GitHub issues.",
+					"no": "Problem solved."
+				}
+			],
+			"links": [
+				{
+					"label": "SystemCore issues",
+					"url": "https://github.com/wpilibsuite/SystemcoreTesting/issues"
+				}
+			],
+			"statusLights": [
+				{
+					"device": "systemcore",
+					"label": "SystemCore status lights"
+				}
+			],
+			"escalate": true
+		},
+		"display-fault": {
+			"kind": "leaf",
+			"id": "display-fault",
+			"title": "Slow red blink: display fault",
+			"steps": [
+				"The screen is not responding. The rest of the unit can still work.",
+				"Power cycle.",
+				{
+					"kind": "check",
+					"text": "Does the slow blink continue with the screen dark?",
+					"yes": "Swap the SystemCore if the team has a spare, and report it in the SystemcoreTesting GitHub issues.",
+					"no": "Problem solved."
+				}
+			],
+			"links": [
+				{
+					"label": "SystemCore OS release notes",
+					"url": "https://github.com/LimelightVision/systemcore-os-public"
+				}
+			],
+			"statusLights": [
+				{
+					"device": "systemcore",
+					"label": "SystemCore status lights"
+				}
+			]
+		},
+		"can-or-brownout": {
+			"kind": "leaf",
+			"id": "can-or-brownout",
+			"title": "Fast red blink: CAN bus down or brownout",
+			"steps": [
+				"Read the CAN boxes on the screen. A single flashing pixel means that bus is unavailable, an empty box means it is down, a blinking box means it is healthy.",
+				"For a down bus, check CANH and CANL wiring and termination on that bus, and look for a shorted device.",
+				{
+					"kind": "check",
+					"text": "Is it still a fast red blink?",
+					"yes": "Continue.",
+					"no": "Problem solved."
+				},
+				"Check the battery voltage. The default brownout is 6.75 V, recovery 7.5 V.",
+				"Swap the battery and check the main power connections. Power cycle.",
+				{
+					"kind": "check",
+					"text": "Is it still a fast red blink?",
+					"yes": "Work the CAN bus guide for the bus shown on the screen.",
+					"no": "Problem solved."
+				}
+			],
+			"links": [
+				{
+					"label": "SystemCore OS release notes",
+					"url": "https://github.com/LimelightVision/systemcore-os-public"
+				}
+			],
+			"statusLights": [
+				{
+					"device": "systemcore",
+					"label": "SystemCore status lights"
+				}
+			]
+		},
+		"reach": {
+			"kind": "question",
+			"id": "reach",
+			"question": "How is the laptop connected to the SystemCore?",
+			"help": "USB-C is the quickest way to tell a network problem from a dead unit.",
+			"options": [
+				{
+					"label": "USB-C cable",
+					"next": "usb"
+				},
+				{
+					"label": "Through the radio, or the field",
+					"next": "network"
+				},
+				{
+					"label": "SystemCore's own Wi-Fi",
+					"next": "wifi"
+				}
+			]
+		},
+		"usb": {
+			"kind": "leaf",
+			"id": "usb",
+			"title": "SystemCore over USB-C",
+			"steps": [
+				"Plug the cable in after the SystemCore is on. On alpha units, USB connected before power starts flash mode.",
+				"Open http://robot.local in a browser. If the name fails, use 172.26.0.1 on Windows or 172.27.0.1 on Mac and Linux.",
+				{
+					"kind": "check",
+					"text": "Does the web dashboard load?",
+					"yes": "Check the team number on the configure page, then check the versions.",
+					"no": "Continue."
+				},
+				"Try another USB-C cable and laptop port. A charge-only cable carries no data.",
+				"Turn off other network adapters on the laptop.",
+				{
+					"kind": "check",
+					"text": "Is there still nothing over USB?",
+					"yes": "Power cycle and watch the screen. Use the will not boot branch if it stays blank.",
+					"no": "Problem solved."
+				}
+			],
+			"links": [
+				{
+					"label": "SystemCore quick start",
+					"url": "https://github.com/wpilibsuite/SystemcoreTesting"
+				},
+				{
+					"label": "SystemCore network troubleshooting",
+					"url": "https://docs.wpilib.org/en/latest/docs/networking/networking-introduction/systemcore-network-troubleshooting.html"
+				}
+			]
+		},
+		"network": {
+			"kind": "leaf",
+			"id": "network",
+			"title": "SystemCore over the radio",
+			"steps": [
+				"Read the Ethernet address on the screen. Behind the radio it must be 10.TE.AM.2. The radio assigns it.",
+				{
+					"kind": "check",
+					"text": "Is there no Ethernet address?",
+					"yes": "Reseat the cable between the SystemCore and the radio's RIO port. Try a known good cable.",
+					"no": "Continue."
+				},
+				"Ping 10.TE.AM.2 from the laptop, then robot.local. If only the name fails, turn off other adapters and use the IP address.",
+				"Check the team number on the configure page at robot.local and in the Driver Station.",
+				"Check the versions. Image, WPILib and the FIRST Driver Station must match. The NI Driver Station does not connect to image 2027.1.",
+				{
+					"kind": "check",
+					"text": "Is it still not reachable?",
+					"yes": "Connect by USB-C and test again.",
+					"no": "Problem solved."
+				}
+			],
+			"links": [
+				{
+					"label": "SystemCore network troubleshooting",
+					"url": "https://docs.wpilib.org/en/latest/docs/networking/networking-introduction/systemcore-network-troubleshooting.html"
+				},
+				{
+					"label": "Software compatibility",
+					"url": "https://github.com/wpilibsuite/SystemcoreTesting#software-compatibility"
+				}
+			]
+		},
+		"wifi": {
+			"kind": "leaf",
+			"id": "wifi",
+			"title": "SystemCore over its own Wi-Fi",
+			"steps": [
+				"Read the default password on the first line of the screen. The team may have changed it.",
+				"Connect to the SYSTEMCORE network with that unit's suffix, then open http://172.30.0.1.",
+				"Wi-Fi settings are locked while the robot is connected to FMS. Change them in the pit.",
+				"This Wi-Fi is for the pit only. On the field the robot connects through the VH-109 radio.",
+				{
+					"kind": "check",
+					"text": "Is it still not reachable?",
+					"yes": "Connect by USB-C and test again.",
+					"no": "Problem solved."
+				}
+			],
+			"links": [
+				{
+					"label": "SystemCore OS release notes",
+					"url": "https://github.com/LimelightVision/systemcore-os-public"
+				}
+			]
+		},
+		"reboots": {
+			"kind": "question",
+			"id": "reboots",
+			"question": "What does it do?",
+			"options": [
+				{
+					"label": "Runs, then freezes or reboots",
+					"next": "lockup"
+				},
+				{
+					"label": "Will not boot at all, Power light on",
+					"next": "no-boot"
+				},
+				{
+					"label": "Reboots when the robot drives",
+					"to": {
+						"tree": "power",
+						"node": "reboot-under-load"
+					}
+				}
+			]
+		},
+		"lockup": {
+			"kind": "leaf",
+			"id": "lockup",
+			"title": "Freezes or reboots by itself",
+			"steps": [
+				"Open http://robot.local and read the image version.",
+				{
+					"kind": "check",
+					"text": "Is the image older than 17?",
+					"yes": "Update it in the pit. Image 17 fixed a lockup caused by Ethernet and CAN traffic together.",
+					"no": "Continue."
+				},
+				"Check the power lead at both ends. Tug test it.",
+				"Download a support bundle from the web dashboard and upload it in FTA Buddy.",
+				{
+					"kind": "check",
+					"text": "Does it still reboot on a current image?",
+					"yes": "Swap the SystemCore and send the support bundle to Limelight.",
+					"no": "Problem solved."
+				}
+			],
+			"links": [
+				{
+					"label": "Lockup report",
+					"url": "https://docs.limelightvision.io/reports/systemcore-beta-lockup"
+				}
+			],
+			"statusLights": [
+				{
+					"device": "systemcore",
+					"label": "SystemCore status lights"
+				}
+			],
+			"escalate": true
+		},
+		"no-boot": {
+			"kind": "leaf",
+			"id": "no-boot",
+			"title": "SystemCore will not boot",
+			"steps": [
+				"Unplug USB, power off, wait 10 seconds, and power on. Flash mode looks like a dead unit.",
+				{
+					"kind": "check",
+					"text": "Does it boot now?",
+					"yes": "Problem solved.",
+					"no": "Continue."
+				},
+				"Reflash it with Limelight Hardware Manager. On beta and production units hold the Config button while powering on with USB connected.",
+				"Use the Beta image for production units. The Alpha image is only for alpha hardware, which has no port labels.",
+				{
+					"kind": "check",
+					"text": "Does it still not boot?",
+					"yes": "On a beta unit the storage chip can be damaged. Boot from a flash drive with the USB image, or swap the unit.",
+					"no": "Problem solved."
+				}
+			],
+			"links": [
+				{
+					"label": "Flash instructions",
+					"url": "https://github.com/wpilibsuite/SystemcoreTesting"
+				},
+				{
+					"label": "eMMC report",
+					"url": "https://docs.limelightvision.io/reports/systemcore-beta-emmc-failure"
+				}
+			],
+			"statusLights": [
+				{
+					"device": "systemcore",
+					"label": "SystemCore status lights"
+				}
+			],
+			"escalate": true
+		}
+	}
+}

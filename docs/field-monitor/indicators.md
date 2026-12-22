@@ -35,21 +35,21 @@ Shows whether the robot's radio (OpenMesh OM5P-AN or similar) is communicating w
 
 ---
 
-## RIO (roboRIO)
+## SC/RIO (SystemCore or roboRIO)
 
-Shows whether the roboRIO is communicating over the robot network.
+Shows whether the SystemCore or roboRIO is communicating over the robot network.
 
-| Color         | State                                   |
-| ------------- | --------------------------------------- |
-| Green         | RIO is communicating                    |
-| Red           | RIO not detected                        |
-| Green + **X** | RIO is up but robot code is not running |
+| Color         | State                                          |
+| ------------- | ---------------------------------------------- |
+| Green         | Controller is communicating                    |
+| Red           | Controller not detected                        |
+| Green + **X** | Controller is up but robot code is not running |
 
 ---
 
 ## Code
 
-Indicated by the RIO cell. If the RIO cell is green with no **X**, robot code is running. A green **X** means the RIO is online but code has not started.
+Indicated by the SC/RIO cell. If the cell is green with no **X**, robot code is running. A green **X** means the controller is online but code has not started.
 
 ---
 

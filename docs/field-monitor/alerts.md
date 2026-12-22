@@ -78,17 +78,17 @@ Tapping any station on the Field Monitor opens the **Team Modal** - a popup that
 2. Verify the robot is oriented so the radio has line-of-sight to the field AP.
 3. Check band selection (5 GHz only at most events).
 
-**RIO: No Link**
+**SC/RIO: No Link**
 
-> roboRIO not detected on the network
+> SystemCore or roboRIO not detected on the network
 
 1. Confirm the robot is powered.
-2. Check all ethernet cables between radio and roboRIO.
+2. Check all ethernet cables between the radio and the SystemCore or roboRIO.
 3. Try power cycling the robot.
 
-**Code: Not Running (RIO green + X)**
+**Code: Not Running (SC/RIO green + X)**
 
-> roboRIO is up but robot code hasn't started
+> SystemCore or roboRIO is up but robot code hasn't started
 
 1. Verify the team's code is deployed.
 2. Power cycle the robot.
@@ -103,5 +103,5 @@ During prestart, the 👀 emoji appears on a team when a fault has persisted lon
 - DS is red for more than **30 seconds**
 - DS shows green + X for more than **30 seconds**
 - Radio has been down for more than **3 minutes**
-- RIO has been down for more than **45 seconds**
+- SystemCore or RIO has been down for more than **45 seconds**
 - Code hasn't started for more than **30 seconds**

@@ -410,9 +410,9 @@
 		"rio-link": {
 			"kind": "leaf",
 			"id": "rio-link",
-			"title": "RIO light off: no link to the roboRIO",
+			"title": "RIO light off: no link to the SystemCore or roboRIO",
 			"steps": [
-				"Confirm the roboRIO is powered and booted. Its Status light goes off when boot completes.",
+				"Confirm the SystemCore or roboRIO is powered and booted.",
 				"Reseat the Ethernet cable at both ends.",
 				"Try a known good cable.",
 				"Power cycle the radio.",
@@ -422,17 +422,17 @@
 					"yes": "Continue.",
 					"no": "Problem solved."
 				},
-				"Connect the roboRIO to a laptop by Ethernet directly, bypassing the radio.",
+				"Connect the SystemCore or roboRIO to a laptop by Ethernet directly, bypassing the radio.",
 				{
 					"kind": "check",
-					"text": "Does the laptop connect to the roboRIO?",
+					"text": "Does the laptop connect?",
 					"yes": "Swap the radio.",
 					"no": "Continue."
 				},
-				"Plug a USB Ethernet dongle into the roboRIO USB port and connect the laptop through it.",
+				"On a SystemCore, connect by USB-C and check for an Ethernet address at robot.local. No address with a good cable means swap the SystemCore. On a roboRIO, plug a USB Ethernet dongle into its USB port and connect the laptop through it.",
 				{
 					"kind": "check",
-					"text": "Does the dongle connect?",
+					"text": "On a roboRIO, does the dongle connect?",
 					"yes": "Check the roboRIO web UI for a bad NIC config.",
 					"no": "The roboRIO Ethernet is dead. Swap the roboRIO."
 				}
@@ -576,12 +576,12 @@
 			"id": "radio-reset-net",
 			"title": "FMS Connected but no robot comms",
 			"steps": [
-				"Ping 10.TE.AM.2 from the DS to confirm the roboRIO is reachable through the radio.",
-				"Check the roboRIO Comm light. Off means the RIO is not talking to the DS.",
+				"Ping 10.TE.AM.2 from the DS to confirm the SystemCore or roboRIO is reachable through the radio.",
+				"On a roboRIO, check the Comm light. Off means it is not talking to the DS. A SystemCore has no Comm light.",
 				{
 					"kind": "check",
-					"text": "Is the RIO unreachable or the Comm light off?",
-					"yes": "Work the roboRIO side. Use the roboRIO guide.",
+					"text": "Is it unreachable, or the Comm light off?",
+					"yes": "Use the SystemCore or roboRIO guide.",
 					"no": "Continue."
 				},
 				"In FMS, open the prestart dropdown and choose Reset Networking.",

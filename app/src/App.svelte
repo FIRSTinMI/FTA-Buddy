@@ -232,6 +232,7 @@
 		"/references/componentmanuals",
 		"/references/wiringdiagrams",
 		"/references/softwaredocs",
+		"/references/fieldmanuals",
 		"/dashboard",
 		"/manage/kiosk",
 		"/join",
@@ -252,7 +253,8 @@
 	let canScorekeep = $derived($user.admin || ["Scorekeeper", "FTA", "FTAA", "System"].includes($user.role));
 
 	function redirectForAuth() {
-		const currentPath = route.pathname;
+		// The server answers /references with a redirect to /references/, because a static folder has that name.
+		const currentPath = route.pathname.replace(/\/+$/, "") || "/";
 		const isPublicLog = currentPath.startsWith("/logs/") && currentPath.split("/")[3]?.length == 36;
 		const isPublicNoteCreate = currentPath.startsWith("/notepad/submit/");
 		// A team uploading their own logs has no account and no event token, and

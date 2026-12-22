@@ -17,6 +17,7 @@ An interactive guide to the LED status indicators on FRC control system componen
 Covers:
 
 - **Radio** (OpenMesh OM5P-AN) - power, boot status, link indicators
+- **SystemCore** - power, mode and fault LEDs
 - **roboRIO** - status LEDs for boot, code, communication
 - **Spark MAX / Spark Flex** (REV Robotics) - motor controller status
 - **Power Distribution Hub (PDH)** and **Power Distribution Panel (PDP)**

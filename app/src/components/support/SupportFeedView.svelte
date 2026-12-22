@@ -488,7 +488,7 @@
 	let newRequestType: "CSA" | "RI" | null = $state(null);
 
 	const ISSUE_TYPE_OPTIONS = [
-		{ value: "RoboRioIssue", name: "RoboRIO Issue" },
+		{ value: "RoboRioIssue", name: "SystemCore/RIO Issue" },
 		{ value: "DSIssue", name: "Driver Station Issue" },
 		{ value: "NoRobot", name: "No Robot" },
 		{ value: "RadioIssue", name: "Radio Issue" },
@@ -503,7 +503,7 @@
 
 	const QUICK_LABELS: { label: string; issueType: string }[] = [
 		{ label: "Radio reboot", issueType: "RadioIssue" },
-		{ label: "RIO reboot", issueType: "RoboRioIssue" },
+		{ label: "SystemCore/RIO reboot", issueType: "RoboRioIssue" },
 		{ label: "Lost comms", issueType: "RadioIssue" },
 		{ label: "Lost power", issueType: "RobotPwrIssue" },
 		{ label: "Driver station issues", issueType: "DSIssue" },

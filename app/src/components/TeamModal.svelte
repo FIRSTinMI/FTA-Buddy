@@ -34,7 +34,7 @@
 				<p>Team</p>
 				<p>DS</p>
 				<p>Radio</p>
-				<p>Rio</p>
+				<p>SC/RIO</p>
 				<p>Battery</p>
 				<p>Net</p>
 				<MonitorRow station={modalStation} {monitorFrame} compact />
@@ -151,9 +151,9 @@
 				</div>
 			{:else if !modalRobot.rio}
 				<div>
-					<p class="font-bold">Radio connected but no communication with RIO</p>
+					<p class="font-bold">Radio connected but no communication with SystemCore/RIO</p>
 					<p>
-						{modalRobot.improved ? "Radio Connected" : "Lost RIO"}
+						{modalRobot.improved ? "Radio Connected" : "Lost SystemCore/RIO"}
 						<FormattedTime date={modalRobot?.lastChange} formatter={formatTimeShort} />
 					</p>
 					<StepFlowTree steps={monitorIssue("no-rio").steps} />
@@ -167,9 +167,9 @@
 				</div>
 			{:else if !modalRobot.code}
 				<div>
-					<p class="font-bold">Radio and RIO connected, but code not running</p>
+					<p class="font-bold">Radio and SystemCore/RIO connected, but code not running</p>
 					<p>
-						{modalRobot.improved ? "RIO Connected" : "Lost Code"}
+						{modalRobot.improved ? "SystemCore/RIO Connected" : "Lost Code"}
 						<FormattedTime date={modalRobot?.lastChange} formatter={formatTimeShort} />
 					</p>
 					<StepFlowTree steps={monitorIssue("no-code").steps} />
@@ -206,7 +206,7 @@
 				<p>{formatTimeShortNoAgoSeconds(averages?.ds ?? 0)}</p>
 				<p>Radio</p>
 				<p>{formatTimeShortNoAgoSeconds(averages?.radio ?? 0)}</p>
-				<p>Rio</p>
+				<p>SC/RIO</p>
 				<p>{formatTimeShortNoAgoSeconds(averages?.rio ?? 0)}</p>
 				<p>Code</p>
 				<p>{formatTimeShortNoAgoSeconds(averages?.code ?? 0)}</p>

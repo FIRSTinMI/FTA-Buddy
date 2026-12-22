@@ -32,14 +32,14 @@
 			"id": "all-missing",
 			"title": "Whole CAN bus is down",
 			"steps": [
-				"Tug test the yellow and green CAN wires at the roboRIO CAN port. Yellow is CAN High, green is CAN Low.",
-				"Power off. Measure resistance across CAN High and CAN Low at the RIO. About 60 ohms is good. 120 ohms means a terminator is missing. Open means a break at the RIO.",
+				"Tug test the yellow and green CAN wires at the SystemCore or roboRIO CAN port. Yellow is CAN High, green is CAN Low.",
+				"Power off. Measure resistance across CAN High and CAN Low at the SystemCore or RIO. About 60 ohms is good. 120 ohms means a terminator is missing. Open means a break in the wiring there.",
 				"Check the PDH or PDP is powered and its CAN termination jumper is ON if it sits at the end of the chain.",
-				"Look at the first device after the RIO. Talon FX alternating red or Spark MAX flashing means the break is between it and the RIO.",
+				"Look at the first device after the SystemCore or RIO. Talon FX alternating red or Spark MAX flashing means the break is between it and the controller port.",
 				{
 					"kind": "check",
 					"text": "Are devices still missing from the bus?",
-					"yes": "Swap the RIO CAN connector wires.",
+					"yes": "Remake the CAN connection at the SystemCore or RIO.",
 					"no": "Problem solved."
 				}
 			],
@@ -140,13 +140,13 @@
 		"canivore-usb": {
 			"kind": "leaf",
 			"id": "canivore-usb",
-			"title": "CANivore not talking to the roboRIO",
+			"title": "CANivore not talking to the SystemCore or roboRIO",
 			"steps": [
-				"Wait for the RIO to finish booting. The CANivore enumerates over USB after boot.",
-				"Reseat the USB cable at both ends. Try the other RIO USB port.",
+				"Wait for the SystemCore or RIO to finish booting. A SystemCore also needs the CANivore package installed. The CANivore enumerates over USB after boot.",
+				"Reseat the USB cable at both ends. Try another USB port on the controller.",
 				"Replace the USB cable. Long or unshielded cables fail. Keep it short, away from motor leads.",
 				"Check the CANivore has power on its own lead.",
-				"Static from an unshielded USB extension can kill both RIO USB ports. Check both ports on the RIO.",
+				"On a roboRIO, static from an unshielded USB extension can kill both USB ports. Check both.",
 				{
 					"kind": "check",
 					"text": "Is the CANivore still dark or red on USB?",
@@ -170,7 +170,7 @@
 			"steps": [
 				"Orange means USB is up but the robot code is not running or not using this bus.",
 				"Start the robot code. Confirm the DS shows Robot Code green.",
-				"Check the code uses the CANivore name in every device constructor on that bus. A blank bus name goes to the RIO bus.",
+				"Check the code uses the CANivore name in every device constructor on that bus. A device with the wrong bus name goes to another bus.",
 				"Confirm Tuner X sees the CANivore with the same name the code uses.",
 				{
 					"kind": "check",
@@ -194,7 +194,7 @@
 			"steps": [
 				"The CANivore has one built-in terminator. The far end needs a 120 ohm resistor. Measure about 60 ohms across CANH and CANL with power off.",
 				"Tug test the CAN wires at the CANivore and along the chain.",
-				"Confirm the devices are on the CANivore chain, not the RIO chain. Mixed chains miss devices.",
+				"Confirm the devices are on the CANivore chain, not the SystemCore or RIO chain. Mixed chains miss devices.",
 				"A Talon FX showing alternating red is not seeing the bus. Trace the wiring to it.",
 				{
 					"kind": "check",

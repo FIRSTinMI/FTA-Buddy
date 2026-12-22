@@ -48,7 +48,7 @@
 	};
 
 	const ISSUE_TYPE_LABELS: Record<string, string> = {
-		RoboRioIssue: "RoboRIO Issue",
+		RoboRioIssue: "SystemCore/RIO Issue",
 		DSIssue: "Driver Station Issue",
 		NoRobot: "No Robot",
 		RadioIssue: "Radio Issue",

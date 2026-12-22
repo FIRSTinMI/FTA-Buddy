@@ -1,3 +1,4 @@
+import { autoEventLabel } from "../../shared/issue-severity";
 import { randomUUID } from "crypto";
 import { and, desc, eq, inArray } from "drizzle-orm";
 import type { MatchEventIssueDetail, ServerEvent } from "../../shared/types";
@@ -21,7 +22,7 @@ function formatIssue(d: {
 	const durLabel = dur >= 60 ? `${(dur / 60).toFixed(1)}m` : `${dur.toFixed(0)}s`;
 	const timeRange =
 		d.start_time != null && d.end_time != null ? ` (${d.start_time}s \u2192 ${d.end_time}s match time)` : "";
-	return `${d.issue} for ${durLabel} total${timeRange}`;
+	return `${autoEventLabel(d.issue)} for ${durLabel} total${timeRange}`;
 }
 
 /**

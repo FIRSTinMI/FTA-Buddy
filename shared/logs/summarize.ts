@@ -77,7 +77,9 @@ export function describeDsLog(summary: DsLogSummary | null, startTime: number | 
 	lines.push(
 		`Round trip: ${summary.maxTripTimeMs.toFixed(1)} ms worst, packet loss ${pct(summary.maxPacketLoss)} worst`,
 	);
-	lines.push(`roboRIO CPU peak ${pct(summary.maxCpuUtilization)}, CAN bus peak ${pct(summary.maxCanUtilization)}`);
+	lines.push(
+		`SystemCore/RIO CPU peak ${pct(summary.maxCpuUtilization)}, CAN bus peak ${pct(summary.maxCanUtilization)}`,
+	);
 	if (summary.minWifiDb !== null) lines.push(`Radio signal: ${summary.minWifiDb.toFixed(1)} dB weakest`);
 	if (summary.dropouts.length > 0) {
 		lines.push(

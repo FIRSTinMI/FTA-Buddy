@@ -590,7 +590,7 @@ export const matchEventsRouter = router({
 	generateRobotEventReport: eventProcedure.query(async ({ ctx }) => {
 		const abbrev: Record<string, string> = {
 			"Code disconnect": "Code",
-			"RIO disconnect": "RIO",
+			"RIO disconnect": "SC/RIO",
 			"Radio disconnect": "Radio",
 			"DS disconnect": "DS",
 			"Large spike in ping": "Ping Spike",

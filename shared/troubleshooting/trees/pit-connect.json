@@ -8,8 +8,15 @@
 			"kind": "question",
 			"id": "start",
 			"question": "How is the laptop connected to the robot?",
-			"help": "Off the field there is no FMS. The Driver Station talks to the roboRIO directly.",
+			"help": "Off the field there is no FMS. The Driver Station talks to the SystemCore or roboRIO directly.",
 			"options": [
+				{
+					"label": "USB-C cable straight to the SystemCore",
+					"to": {
+						"tree": "systemcore",
+						"node": "usb"
+					}
+				},
 				{
 					"label": "USB cable straight to the roboRIO",
 					"next": "usb-tether"
@@ -33,6 +40,13 @@
 					"to": {
 						"tree": "code-deploy",
 						"node": "crash-log"
+					}
+				},
+				{
+					"label": "The SystemCore lights look wrong",
+					"to": {
+						"tree": "systemcore",
+						"node": "start"
 					}
 				},
 				{

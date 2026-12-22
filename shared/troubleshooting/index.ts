@@ -8,6 +8,7 @@ import pitConnectJson from "./trees/pit-connect.json";
 import powerJson from "./trees/power.json";
 import radioJson from "./trees/radio.json";
 import roborioJson from "./trees/roborio.json";
+import systemcoreJson from "./trees/systemcore.json";
 
 export * from "./types";
 
@@ -15,6 +16,7 @@ export * from "./types";
 const rawTrees: unknown[] = [
 	fieldConnectionJson,
 	pitConnectJson,
+	systemcoreJson,
 	roborioJson,
 	radioJson,
 	canJson,

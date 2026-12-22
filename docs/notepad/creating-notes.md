@@ -20,17 +20,17 @@ New notes are visible to all event volunteers immediately.
 
 When creating a Team Issue, you can tag it with one or more categories to help route it to the right person:
 
-| Category           | Examples                                   |
-| ------------------ | ------------------------------------------ |
-| **RoboRIO**        | RIO not booting, code crash                |
-| **Driver Station** | DS laptop problem, IP config, firewall     |
-| **Radio**          | Radio not connecting, wrong team number    |
-| **Power**          | Battery voltage issues, brownouts, PDH/PDP |
-| **Mechanical**     | Mechanical robot problem                   |
-| **Electrical**     | Wiring issues, motor controllers           |
-| **Volunteer**      | Volunteer-related note                     |
-| **Venue**          | Field or venue issue                       |
-| **Other**          | Anything that doesn't fit the above        |
+| Category           | Examples                                      |
+| ------------------ | --------------------------------------------- |
+| **SystemCore/RIO** | SystemCore or roboRIO not booting, code crash |
+| **Driver Station** | DS laptop problem, IP config, firewall        |
+| **Radio**          | Radio not connecting, wrong team number       |
+| **Power**          | Battery voltage issues, brownouts, PDH/PDP    |
+| **Mechanical**     | Mechanical robot problem                      |
+| **Electrical**     | Wiring issues, motor controllers              |
+| **Volunteer**      | Volunteer-related note                        |
+| **Venue**          | Field or venue issue                          |
+| **Other**          | Anything that doesn't fit the above           |
 
 Multiple categories can be selected on a single note.
 

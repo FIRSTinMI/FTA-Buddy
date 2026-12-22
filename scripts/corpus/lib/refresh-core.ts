@@ -1,7 +1,7 @@
 // The crawl-and-write pass shared by the CLI (`bun run corpus:refresh`) and the
 // in-server scheduler. Kept free of process.exit and argv so both can call it.
 
-import { and, eq, notInArray } from "drizzle-orm";
+import { and, eq, notInArray, notLike } from "drizzle-orm";
 import { db } from "../../../src/db/db";
 import { troubleshootChunks, type TroubleshootChunk } from "../../../src/db/schema";
 import { upsertChunks } from "../../../src/util/troubleshoot/chunks";
@@ -11,10 +11,19 @@ import { crawl as rev } from "../fetch-rev";
 import { crawl as vivid } from "../fetch-vivid";
 import { crawl as wpilib } from "../fetch-wpilib";
 import { pageCount, type Crawler } from "./run";
+import webSources from "./sources.json";
 
 export type WebSource = Extract<TroubleshootChunk["source"], "wpilib" | "vivid" | "rev" | "ctre" | "ni">;
 
 export const CRAWLERS: Record<WebSource, Crawler> = { wpilib, vivid, rev, ctre, ni };
+
+/**
+ * roboRIO pages leave docs.wpilib.org when its stable site moves to 2027. Teams still run roboRIOs,
+ * so a refresh never prunes these rows, even when the page is gone.
+ */
+const KEEP: Partial<Record<WebSource, string[]>> = {
+	wpilib: webSources.sources.wpilib.keep.map((path) => `${webSources.sources.wpilib.base_url}${path}%`),
+};
 
 /** "ni" is opt-in, see sources.json for the terms question. */
 export const DEFAULT_SOURCES: WebSource[] = ["wpilib", "vivid", "rev", "ctre"];
@@ -74,7 +83,13 @@ export async function refreshSources(
 			const keys = chunks.map((c) => c.source_key);
 			const gone = await db
 				.delete(troubleshootChunks)
-				.where(and(eq(troubleshootChunks.source, source), notInArray(troubleshootChunks.source_key, keys)))
+				.where(
+					and(
+						eq(troubleshootChunks.source, source),
+						notInArray(troubleshootChunks.source_key, keys),
+						...(KEEP[source] ?? []).map((prefix) => notLike(troubleshootChunks.source_key, prefix)),
+					),
+				)
 				.returning({ id: troubleshootChunks.id });
 			pruned = gone.length;
 		}

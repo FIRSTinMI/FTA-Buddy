@@ -657,9 +657,9 @@ const DOCS_ROOT = join(__dirname, "../docs");
 // visible lead text and the meta description; falls back to a generic line if absent.
 const DIR_INDEX_INTRO: Record<string, string> = {
 	"/docs/troubleshooting/":
-		"Field-tested fixes for common FRC roboRIO, radio, power, and network problems seen at events.",
+		"Field-tested fixes for common FRC SystemCore, roboRIO, radio, power, and network problems seen at events.",
 	"/docs/troubleshooting/notes/":
-		"Field-tested fixes for common FRC roboRIO, radio, power, and network problems seen at events.",
+		"Field-tested fixes for common FRC SystemCore, roboRIO, radio, power, and network problems seen at events.",
 };
 
 // Read a docs page's display title (frontmatter title, else first H1, else prettified filename).

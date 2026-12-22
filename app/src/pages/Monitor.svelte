@@ -381,7 +381,7 @@
 			<p>Team</p>
 			<p>DS</p>
 			<p>Radio</p>
-			<p>Rio</p>
+			<p>SC/RIO</p>
 			<p>Battery</p>
 			<p class="hidden lg:flex">Ping (ms)</p>
 			<p class="hidden lg:flex">BWU (mbps)</p>

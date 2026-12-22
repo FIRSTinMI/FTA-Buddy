@@ -34,7 +34,7 @@ export const TOPICS = ["roborio", "radio", "power", "can", "code", "driver-stati
 export type Topic = (typeof TOPICS)[number];
 
 const TOPIC_LABELS: Record<Topic, string> = {
-	roborio: "roboRIO",
+	roborio: "SystemCore and roboRIO",
 	radio: "Radio",
 	power: "Power and wiring",
 	can: "CAN bus",
@@ -62,7 +62,7 @@ function textOf(res: { content: Array<{ type: string }> }): string {
 
 const CLASSIFY_SYSTEM = `You sort FRC field-support notes into topics. For each numbered item reply with one line "<number>=<topic>".
 Topics: ${TOPICS.join(", ")}.
-Use roborio for the controller itself, radio for the VH-109 and the wireless link, power for batteries, breakers, PDH/PDP and wiring, can for CAN bus and device IDs, code for robot code, deploys and crashes, driver-station for the DS laptop and joysticks, field-network for FMS and field connectivity, other only when nothing else fits. Reply with the lines and nothing else.`;
+Use roborio for the controller itself (SystemCore or roboRIO), radio for the VH-109 and the wireless link, power for batteries, breakers, PDH/PDP and wiring, can for CAN bus and device IDs, code for robot code, deploys and crashes, driver-station for the DS laptop and joysticks, field-network for FMS and field connectivity, other only when nothing else fits. Reply with the lines and nothing else.`;
 
 /** Assign a topic to each unclassified chunk. One cheap call per batch. */
 async function classifyBatch(items: { id: string; title: string; body: string }[]): Promise<Map<string, Topic>> {

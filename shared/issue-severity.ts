@@ -26,3 +26,8 @@ export const ISSUE_TYPE_MAP: Record<string, string> = {
 	"Low signal": "RadioIssue",
 	"High BWU": "RadioIssue",
 };
+
+/** Shown name of an automatic match event. The stored value stays "RIO disconnect"; FMS reports both controllers as RIO. */
+export function autoEventLabel(issue: string): string {
+	return issue === "RIO disconnect" ? "SystemCore/RIO disconnect" : issue;
+}

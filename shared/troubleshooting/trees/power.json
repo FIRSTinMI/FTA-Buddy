@@ -26,7 +26,7 @@
 					"next": "channel"
 				},
 				{
-					"label": "Radio or RIO reboots when the robot drives",
+					"label": "Radio, SystemCore or RIO reboots when the robot drives",
 					"next": "reboot-under-load"
 				},
 				{
@@ -157,11 +157,11 @@
 			"id": "brownout-wiring",
 			"title": "Brownout with a good battery",
 			"steps": [
-				"Open the DS log and find the voltage dip. Brownout disables the motor outputs at 6.3 V on a roboRIO 1 and 6.75 V by default on a roboRIO 2. It does not reboot the robot, it just cuts the actuators.",
+				"Open the DS log and find the voltage dip. Brownout disables the motor outputs at 6.75 V by default on a SystemCore or roboRIO 2, and at 6.3 V on a roboRIO 1. It does not reboot the robot, it just cuts the actuators.",
 				"Wiggle the battery connector and main breaker lugs. Try to rotate each lug. Loose main power is the top cause after motors.",
 				"Squeeze the wires at the PDH or PDP main terminals. Confirm the bolts are tight with split washers.",
 				"Lower the motor current limits. Drive first, then any mechanism that starts from stall. On a Talon FX that is the stator limit; on a SPARK it is the smart current limit stall value.",
-				"Put the RIO on its own channel. A shared channel with a motor pulls it down.",
+				"Put the SystemCore or RIO on its own channel. A shared channel with a motor pulls it down.",
 				{
 					"kind": "check",
 					"text": "Does the robot still brown out with motors idle?",
@@ -282,13 +282,13 @@
 		"reboot-under-load": {
 			"kind": "leaf",
 			"id": "reboot-under-load",
-			"title": "Radio or RIO reboots under load",
+			"title": "Radio, SystemCore or RIO reboots under load",
 			"steps": [
 				"Squeeze and wiggle the wires at the PDH or PDP main terminals and the main breaker. A loose terminal drops voltage under load.",
-				"Tug the RIO and radio power plugs. Reseat with fresh stripped copper. Tie-wrap the cables.",
+				"Tug the SystemCore or RIO and radio power plugs. Reseat with fresh stripped copper. Tie-wrap the cables.",
 				"Remove one power source if the radio has both PoE and DC power.",
-				"Check the DS log for the voltage dip. Brownout disables the motor outputs at 6.3 V on a roboRIO 1 and 6.75 V by default on a roboRIO 2. It does not reboot the robot, it just cuts the actuators. A full reset means the voltage collapsed much further than that, so look at the battery and the main breaker, not the current limits.",
-				"Put the RIO and radio on their own channels, not shared with a motor or compressor.",
+				"Check the DS log for the voltage dip. Brownout disables the motor outputs at 6.75 V by default on a SystemCore or roboRIO 2, and at 6.3 V on a roboRIO 1. It does not reboot the robot, it just cuts the actuators. A full reset means the voltage collapsed much further than that, so look at the battery and the main breaker, not the current limits.",
+				"Put the SystemCore or RIO and the radio on their own channels, not shared with a motor or compressor.",
 				{
 					"kind": "check",
 					"text": "Does it still reboot under load?",

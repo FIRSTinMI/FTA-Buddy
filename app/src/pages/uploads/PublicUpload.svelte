@@ -230,9 +230,12 @@
 				<h2 class="mb-1 font-semibold text-black dark:text-white">What to send</h2>
 				<ul class="flex list-disc flex-col gap-1 pl-5 text-sm text-gray-700 dark:text-gray-200">
 					<li>
-						<strong>Driver Station logs</strong>, <code>.dslog</code> and <code>.dsevents</code>, from the
-						laptop that drives. They are in
-						<code>C:\Users\Public\Documents\FRC\Log Files</code>. Send both.
+						<strong>Driver Station log, SystemCore</strong>: <code>FIRST_DS*.wpilog</code> in
+						<code class="break-all">C:\Users\Public\Documents\FIRSTDriverStation\Logs</code>
+					</li>
+					<li>
+						<strong>Driver Station logs, roboRIO</strong>: <code>.dslog</code> and <code>.dsevents</code> in
+						<code>C:\Users\Public\Documents\FRC\Log Files</code>
 					</li>
 					<li><strong>Data log</strong>, <code>.wpilog</code>, off the roboRIO or SystemCore.</li>
 					<li><strong>CTRE signal log</strong>, <code>.hoot</code>, from Phoenix Tuner.</li>

@@ -12,7 +12,7 @@ export interface Retrieval {
 
 const PLANNER_PROMPT = `You write search queries for a full-text index of FRC robot troubleshooting documents (WPILib docs, SystemCore, roboRIO, Vivid radio, REV, CTRE, past CSA tickets, CSA Slack threads).
 Given the conversation, output 2 to 4 short keyword queries, each 2 to 4 words, that would find the pages a field volunteer needs. Use the words the documentation uses (Systemcore, roboRIO, Status LED, brownout, CAN bus, Driver Station, VH-109). No sentences, no punctuation.
-The robot controller is a Systemcore unless the conversation says roboRIO. For a controller question include one query with the word Systemcore.
+The robot controller is a Systemcore unless the conversation says roboRIO. For a controller question include one query with the word Systemcore. For a light with no device named include the query "Systemcore status lights". For a Comm light, a microSD card or a flash code include the query "roboRIO status lights".
 Output only a JSON array of strings.`;
 
 /** Ask the planner model for short keyword queries. Falls back to the message words on any failure. */

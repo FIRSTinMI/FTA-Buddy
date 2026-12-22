@@ -97,7 +97,12 @@
 		{ name: "Auto", color: "rgb(255, 99, 132)", width: 4, field: (f: FMSLogFrame) => (f.auto ? 1.01 : null) },
 		{ name: "Enabled", color: "rgb(54, 162, 235)", width: 4, field: (f: FMSLogFrame) => (f.enabled ? 1.01 : null) },
 		{ name: "Code", color: "rgb(153, 102, 155)", width: 1, field: (f: FMSLogFrame) => (f.linkActive ? 1 : null) },
-		{ name: "RIO", color: "rgb(255, 159, 64)", width: 1, field: (f: FMSLogFrame) => (f.rioLink ? 1 : null) },
+		{
+			name: "SystemCore/RIO",
+			color: "rgb(255, 159, 64)",
+			width: 1,
+			field: (f: FMSLogFrame) => (f.rioLink ? 1 : null),
+		},
 		{ name: "Radio", color: "rgb(75, 192, 192)", width: 1, field: (f: FMSLogFrame) => (f.radioLink ? 1 : null) },
 		{ name: "DS", color: "rgb(75, 192, 192)", width: 1, field: (f: FMSLogFrame) => (f.dsLinkActive ? 1 : null) },
 	];
@@ -392,7 +397,7 @@
 						} else if (!frame.radioLink) {
 							status = ' - <span style="color:#ef4444">No Radio</span>';
 						} else if (!frame.rioLink) {
-							status = ' - <span style="color:#ef4444">No RIO</span>';
+							status = ' - <span style="color:#ef4444">No SystemCore/RIO</span>';
 						} else if (!frame.linkActive) {
 							status = ' - <span style="color:#eab308">No Code</span>';
 						} else if (!frame.enabled) {

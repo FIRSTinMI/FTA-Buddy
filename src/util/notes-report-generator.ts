@@ -67,7 +67,7 @@ function humanizeLevel(l: string | null | undefined): string {
 function humanizeIssueType(value: string | null | undefined): string {
 	if (!value) return "";
 	const map: Record<string, string> = {
-		RoboRioIssue: "roboRIO Issue",
+		RoboRioIssue: "SystemCore/RIO Issue",
 		DSIssue: "Driver Station Issue",
 		NoRobot: "No Robot",
 		RadioIssue: "Radio Issue",

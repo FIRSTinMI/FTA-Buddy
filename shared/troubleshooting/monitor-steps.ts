@@ -76,11 +76,11 @@ export const monitorSteps: Record<MonitorIssueKey, MonitorIssue> = {
 		ref: { tree: "field-connection", node: "radio-not-linked" },
 	},
 	"no-rio": {
-		title: "Radio connected but no communication with the roboRIO",
+		title: "Radio connected but no communication with the SystemCore or RIO",
 		ref: { tree: "radio", node: "rio-link" },
 	},
 	"no-code": {
-		title: "Radio and RIO connected, but code not running",
+		title: "Radio and SystemCore or RIO connected, but code not running",
 		ref: { tree: "code-deploy", node: "no-code-other" },
 	},
 };

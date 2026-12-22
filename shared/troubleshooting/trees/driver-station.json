@@ -22,7 +22,7 @@
 					"next": "latency"
 				},
 				{
-					"label": "Communications indicator is only half lit",
+					"label": "Communications indicator is only half lit (NI Driver Station)",
 					"next": "comms-half"
 				},
 				{
@@ -131,7 +131,7 @@
 			"id": "latency",
 			"title": "Comms flicker or high trip time",
 			"steps": [
-				"Trip time is measured to the radio, not the roboRIO, so roboRIO CPU does not cause it.",
+				"On the NI Driver Station, trip time is measured to the radio, so roboRIO CPU does not cause it.",
 				"Check the DS log for bandwidth. Over 4 Mbps means a camera stream is saturating the link and raising trip time. Lower the resolution or frame rate.",
 				"Close any dashboard, browser, or camera viewer not needed in the match.",
 				{
@@ -212,7 +212,7 @@
 		"comms-half": {
 			"kind": "leaf",
 			"id": "comms-half",
-			"title": "Communications indicator is only half lit",
+			"title": "Communications indicator is only half lit (NI Driver Station)",
 			"steps": [
 				"The Communications indicator is split into a TCP half and a UDP half. Half lit means one protocol reaches the roboRIO and the other is blocked. Usually UDP control passes and TCP or dashboard traffic is blocked.",
 				{

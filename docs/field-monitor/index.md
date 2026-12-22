@@ -71,5 +71,5 @@ If the event is behind or ahead of schedule, an indicator shows how many minutes
 
 ## Related Pages
 
-- [Indicators](./indicators) - what DS, Radio, RIO, Code, Battery, Ping, Signal, and BW mean
+- [Indicators](./indicators) - what DS, Radio, SC/RIO, Code, Battery, Ping, Signal, and BW mean
 - [Alerts & Troubleshooting](./alerts) - audio alerts and the Team Modal

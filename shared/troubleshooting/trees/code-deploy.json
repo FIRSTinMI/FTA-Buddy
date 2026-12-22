@@ -1,7 +1,7 @@
 {
 	"id": "code-deploy",
 	"title": "Code and deploy",
-	"summary": "Deploy fails, No Robot Code, RIO CPU at 100 percent, joystick unavailable, DS laptop USB.",
+	"summary": "Deploy fails, No Robot Code, CPU at 100 percent, joystick unavailable, DS laptop USB.",
 	"start": "start",
 	"nodes": {
 		"start": {
@@ -10,7 +10,7 @@
 			"question": "What is the symptom?",
 			"options": [
 				{
-					"label": "Deploy fails, cannot find the roboRIO",
+					"label": "Deploy fails, cannot find the robot",
 					"next": "deploy-link"
 				},
 				{
@@ -18,7 +18,7 @@
 					"next": "crash-log"
 				},
 				{
-					"label": "Code runs but lags, loop overruns, RIO CPU near 100 percent",
+					"label": "Code runs but lags, loop overruns, CPU near 100 percent",
 					"next": "cpu"
 				},
 				{
@@ -41,10 +41,17 @@
 		"deploy-link": {
 			"kind": "question",
 			"id": "deploy-link",
-			"question": "How is the laptop connected to the roboRIO?",
+			"question": "How is the laptop connected to the robot?",
 			"options": [
 				{
-					"label": "USB cable",
+					"label": "USB-C cable to a SystemCore",
+					"to": {
+						"tree": "systemcore",
+						"node": "usb"
+					}
+				},
+				{
+					"label": "USB cable to a roboRIO",
 					"next": "deploy-usb"
 				},
 				{
@@ -91,15 +98,15 @@
 			"id": "deploy-network",
 			"title": "Deploy over the network fails",
 			"steps": [
-				"Ping 10.TE.AM.2 from a command prompt. No reply means the network path, not the deploy. Check the RIO to radio cable and that the laptop is on the radio DS port or team Wi-Fi.",
-				"Check the team number in WPILib Preferences. Deploy looks for roboRIO-TEAM-FRC.local and 10.TE.AM.2.",
+				"Ping 10.TE.AM.2 from a command prompt. No reply means the network path, not the deploy. Check the SystemCore or RIO to radio cable and that the laptop is on the radio DS port or team Wi-Fi.",
+				"Check the team number in WPILib Preferences. Deploy looks for 10.TE.AM.2, and robot.local on SystemCore or roboRIO-TEAM-FRC.local on a roboRIO.",
 				"Turn off Wi-Fi if using Ethernet, or unplug Ethernet if using Wi-Fi. Disable other adapters in ncpa.cpl. Two adapters confuse mDNS.",
 				"Turn off the Windows firewall. It blocks the deploy ports and mDNS.",
 				"Set the adapter to DHCP. Do not use a static 10.TE.AM.5 unless on the field.",
 				{
 					"kind": "check",
 					"text": "Does the deploy still fail?",
-					"yes": "Deploy over USB. Reinstall Game Tools if mDNS is broken.",
+					"yes": "Deploy over USB. On a roboRIO, reinstall Game Tools if mDNS is broken.",
 					"no": "Problem solved."
 				}
 			],
@@ -134,7 +141,7 @@
 				"Check quick physical causes first. A crash is often something the code expects that is unplugged: a camera, a motor controller, or a sensor. Plug it back in and restart the code.",
 				"Check the common causes: a CAN ID that does not exist, two devices on one port or ID, a missing config file, a null used in robotInit.",
 				"Check for a vendordep version that does not match the device firmware. Update the firmware or the vendordep.",
-				"Fix, redeploy, and watch the Console again. Restart Robot Code in the DS if the RIO did not restart it.",
+				"Fix, redeploy, and watch the Console again. Restart Robot Code in the DS if it did not restart by itself.",
 				{
 					"kind": "check",
 					"text": "Does the code still crash at startup?",
@@ -157,9 +164,9 @@
 			"steps": [
 				"Click Restart Robot Code in the DS and wait 20 seconds.",
 				"Do a clean build and redeploy, and let it finish fully. Teams often disconnect the laptop before the deploy completes, which leaves a corrupt deploy that will not start.",
-				"Check the WPILib year of the project matches the RIO image year. A 2025 image will not run 2024 code.",
-				"Reboot the RIO. Watch the Status light turn off, then wait for Robot Code to go green.",
-				"Open the RIO web page and confirm the team number and image version.",
+				"Check the WPILib version of the project matches the image. SystemCore image 2027.1 needs WPILib 2027.1. A roboRIO needs the same year for both.",
+				"Reboot the SystemCore or roboRIO, then wait for Robot Code to go green.",
+				"Open the web page, robot.local on SystemCore or 10.TE.AM.2 on a roboRIO, and confirm the team number and image version.",
 				{
 					"kind": "check",
 					"text": "Does the DS still show No Robot Code?",
@@ -178,16 +185,16 @@
 		"cpu": {
 			"kind": "leaf",
 			"id": "cpu",
-			"title": "RIO CPU at 100 percent, loop overruns, lag",
+			"title": "CPU at 100 percent, loop overruns, lag",
 			"steps": [
-				"Open the RIO web page or the DS Charts tab and read CPU. Near 100 percent starves NetworkTables and the DS packets. Comms flicker and the robot lags.",
+				"Read CPU on the SystemCore or RIO web page, or in the Driver Station. Near 100 percent starves NetworkTables and the DS packets. Comms flicker and the robot lags.",
 				"The usual cause is logging every value separately each loop. Each SmartDashboard, NetworkTables, DataLog, or Epilogue call costs time.",
 				"Disable Epilogue or DataLogManager to prove it. Then batch values into fewer entries or log at a lower rate.",
 				"Cache each CAN device read once per loop. Do not query inside the logger.",
-				"Move any vision or path planning off the RIO to a coprocessor.",
+				"On a roboRIO, move vision and path planning to a coprocessor. On a SystemCore, stop packages the team does not use.",
 				{
 					"kind": "check",
-					"text": "Is the RIO CPU still near 100 percent?",
+					"text": "Is the CPU still near 100 percent?",
 					"yes": "Review the periodic loop with the team.",
 					"no": "Problem solved."
 				}
@@ -209,9 +216,9 @@
 			"id": "no-motion",
 			"title": "Enabled but nothing moves",
 			"steps": [
-				"Check the RSL blinks and the RIO Mode light is green for teleop. A dark Mode light means the robot is not enabled.",
+				"Check the RSL blinks. The Mode light blinks yellow on an enabled SystemCore, and is green in teleop on a roboRIO.",
 				"Check the DS shows Joysticks green and the driver is on the right slot.",
-				"Watch battery voltage when enabling. Brownout disables the motor outputs at 6.3 V on a roboRIO 1 and 6.75 V by default on a roboRIO 2. It does not reboot the robot, it just cuts the actuators. Swap the battery.",
+				"Watch battery voltage when enabling. Brownout disables the motor outputs at 6.75 V by default on a SystemCore or roboRIO 2, and at 6.3 V on a roboRIO 1. It does not reboot the robot, it just cuts the actuators. Swap the battery.",
 				"Check motor controller lights. Blinking orange is valid CAN but disabled. Alternating red is no CAN. Use the CAN guide.",
 				"Read the DS Console for errors like unknown CAN ID or watchdog not fed.",
 				{

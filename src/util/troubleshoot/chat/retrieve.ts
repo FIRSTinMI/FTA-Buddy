@@ -10,8 +10,9 @@ export interface Retrieval {
 	plannerUsage: TokenUsage | null;
 }
 
-const PLANNER_PROMPT = `You write search queries for a full-text index of FRC robot troubleshooting documents (WPILib docs, roboRIO, Vivid radio, REV, CTRE, past CSA tickets, CSA Slack threads).
-Given the conversation, output 2 to 4 short keyword queries, each 2 to 4 words, that would find the pages a field volunteer needs. Use the words the documentation uses (roboRIO, Status LED, brownout, CAN bus, Driver Station, VH-109). No sentences, no punctuation.
+const PLANNER_PROMPT = `You write search queries for a full-text index of FRC robot troubleshooting documents (WPILib docs, SystemCore, roboRIO, Vivid radio, REV, CTRE, past CSA tickets, CSA Slack threads).
+Given the conversation, output 2 to 4 short keyword queries, each 2 to 4 words, that would find the pages a field volunteer needs. Use the words the documentation uses (Systemcore, roboRIO, Status LED, brownout, CAN bus, Driver Station, VH-109). No sentences, no punctuation.
+The robot controller is a Systemcore unless the conversation says roboRIO. For a controller question include one query with the word Systemcore.
 Output only a JSON array of strings.`;
 
 /** Ask the planner model for short keyword queries. Falls back to the message words on any failure. */

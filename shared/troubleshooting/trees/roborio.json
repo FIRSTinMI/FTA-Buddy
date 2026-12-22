@@ -1,7 +1,7 @@
 {
 	"id": "roborio",
 	"title": "roboRIO",
-	"summary": "Status lights, unrecoverable errors, microSD card, imaging, USB and Ethernet reachability.",
+	"summary": "2026 and older robots. Status lights, unrecoverable errors, microSD card, imaging, USB and Ethernet reachability.",
 	"start": "start",
 	"nodes": {
 		"start": {
@@ -485,11 +485,11 @@
 					"yes": "Continue.",
 					"no": "On the field, tell the team and the head referee which stop is active, then wait for the match to end."
 				},
-				"Clear a latched software E-Stop: reboot the roboRIO and restart the Driver Station software. Both hold it independently.",
-				"Do both. A rebooted roboRIO that reconnects to a still-stopped Driver Station drops straight back into E-Stop.",
+				"Clear a latched software E-Stop. On a roboRIO, reboot it and restart the Driver Station software. Both hold it independently. On a SystemCore robot, follow the reset tip on the E-Stop in the FIRST Driver Station.",
+				"On a roboRIO do both. A rebooted roboRIO that reconnects to a still-stopped Driver Station drops straight back into E-Stop.",
 				{
 					"kind": "check",
-					"text": "Does it stop again after both restart?",
+					"text": "Does it stop again after the reset?",
 					"yes": "Find a stuck space bar or a joystick button mapped to E-Stop.",
 					"no": "Problem solved."
 				}

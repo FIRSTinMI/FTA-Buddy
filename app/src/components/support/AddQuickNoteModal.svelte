@@ -50,7 +50,7 @@
 
 	const QUICK_LABELS: { label: string; issueType: FTAEventNoteIssueType }[] = [
 		{ label: "Radio reboot", issueType: "RadioIssue" },
-		{ label: "RIO reboot", issueType: "RoboRioIssue" },
+		{ label: "SystemCore/RIO reboot", issueType: "RoboRioIssue" },
 		{ label: "Lost comms", issueType: "RadioIssue" },
 		{ label: "Lost power", issueType: "RobotPwrIssue" },
 		{ label: "Driver station issues", issueType: "DSIssue" },

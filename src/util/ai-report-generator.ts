@@ -150,7 +150,7 @@ interface CollectEventDataOptions {
 
 const HIGH_IMPACT_MATCH_EVENT_ISSUES = new Set([
 	"Bypass",
-	"roboRIO Disconnect",
+	"SystemCore/RIO Disconnect",
 	"Radio Disconnect",
 	"Communication Loss",
 ]);
@@ -162,8 +162,8 @@ function humanizeIssueType(value: string | null | undefined): string | null {
 	if (!normalized) return null;
 
 	const explicitMap: Record<string, string> = {
-		RoboRioIssue: "roboRIO Issue",
-		RioIssue: "roboRIO Issue",
+		RoboRioIssue: "SystemCore/RIO Issue",
+		RioIssue: "SystemCore/RIO Issue",
 		RadioIssue: "Radio Issue",
 		DSIssue: "Driver Station Issue",
 		CodeIssue: "Code Issue",
@@ -181,8 +181,8 @@ function humanizeIssueType(value: string | null | undefined): string | null {
 		Brownout: "Brownout",
 		HighBWU: "High BWU",
 		HighBandwidthUtilization: "High BWU",
-		RIODisconnect: "roboRIO Disconnect",
-		RoboRioDisconnect: "roboRIO Disconnect",
+		RIODisconnect: "SystemCore/RIO Disconnect",
+		RoboRioDisconnect: "SystemCore/RIO Disconnect",
 		RadioDisconnect: "Radio Disconnect",
 		CommLoss: "Communication Loss",
 		CommsLoss: "Communication Loss",
@@ -725,7 +725,7 @@ MATCH EVENTS
 - Match events are automatic detections recorded during matches.
 - They are NOT matches themselves.
 - A single match can contain multiple match events.
-- Examples include brownouts, roboRIO disconnects, radio disconnects, high bandwidth utilization, and bypass events.
+- Examples include brownouts, SystemCore/RIO disconnects, radio disconnects, high bandwidth utilization, and bypass events.
 - Some match events are dismissed and never become tickets.
 - Some match events result in a follow-up ticket and troubleshooting thread.
 - When discussing match events, distinguish clearly between:

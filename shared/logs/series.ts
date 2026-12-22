@@ -63,7 +63,7 @@ export const FMS_SERIES: SeriesDef[] = [
 	{ key: "fms.enabled", label: "Enabled (FMS)", axis: "bool", from: "fms" },
 	{ key: "fms.brownout", label: "Brownout (FMS)", axis: "bool", from: "fms" },
 	{ key: "fms.radioLink", label: "Radio link", axis: "bool", from: "fms", defaultOn: true },
-	{ key: "fms.rioLink", label: "RIO link", axis: "bool", from: "fms", defaultOn: true },
+	{ key: "fms.rioLink", label: "SystemCore/RIO link", axis: "bool", from: "fms", defaultOn: true },
 	{ key: "fms.dsLinkActive", label: "DS link", axis: "bool", from: "fms" },
 ];
 
@@ -82,7 +82,7 @@ export const DSLOG_SERIES: SeriesDef[] = [
 	},
 	{
 		key: "ds.cpuUtilization",
-		label: "roboRIO CPU",
+		label: "SystemCore/RIO CPU",
 		unit: "%",
 		axis: "percent",
 		from: "dslog",

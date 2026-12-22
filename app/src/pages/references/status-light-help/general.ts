@@ -695,19 +695,7 @@ export const generalHelp = {
 		state: "Off",
 		meaning:
 			"No input power, or the power leads are reversed. The input has reverse polarity protection, so a reversed lead shows as off.",
-		steps: [
-			"Check polarity at the power connector.",
-			{ kind: "check", text: "Power LED still off?", yes: "Continue.", no: "Problem solved." },
-			"Check the power lead at the source and the breaker or fuse.",
-			{ kind: "check", text: "Power LED still off?", yes: "Continue.", no: "Problem solved." },
-			"Swap the power cable.",
-			{
-				kind: "check",
-				text: "Power LED still off with known good 12 V at the connector?",
-				yes: "Swap the controller.",
-				no: "Problem solved.",
-			},
-		],
+		ref: { tree: "systemcore", node: "no-power" },
 		source: SC_SPEC,
 	},
 	"systemcore.mode.disabled": {
@@ -754,19 +742,7 @@ export const generalHelp = {
 		state: "Solid red",
 		meaning:
 			"An uncleared hardware fault is active (overcurrent on a port, IO, I2C, USB, or IMU), or the display has faulted. The spec sheet also lists brownout protection here; newer OS releases show brownout as a fast blink.",
-		steps: [
-			"Read the OLED screen. It names the fault.",
-			"Open the web dashboard at robot.local over USB or Wi-Fi. The faults panel in the header shows the name and count.",
-			"For an overcurrent on a port, unplug that device, check its wiring for a short, and plug it back in.",
-			"Power cycle to clear.",
-			{
-				kind: "check",
-				text: "Status LED still solid red with nothing plugged in?",
-				yes: "Continue.",
-				no: "Problem solved.",
-			},
-			"Swap the controller and report it in the SystemcoreTesting GitHub issues.",
-		],
+		ref: { tree: "systemcore", node: "hardware-fault" },
 		source: SC_SPEC,
 	},
 	"systemcore.status.slow-blink": {
@@ -774,16 +750,7 @@ export const generalHelp = {
 		led: "Status",
 		state: "Slow red blink",
 		meaning: "Display hardware fault. The OLED screen is not responding.",
-		steps: [
-			"Power cycle.",
-			{
-				kind: "check",
-				text: "Does the slow blink continue with the screen dark?",
-				yes: "Continue.",
-				no: "Problem solved.",
-			},
-			"Swap the controller if you have a spare, and report it in the SystemcoreTesting GitHub issues.",
-		],
+		ref: { tree: "systemcore", node: "display-fault" },
 		source: SC_OS,
 	},
 	"systemcore.status.fast-blink": {
@@ -792,20 +759,7 @@ export const generalHelp = {
 		state: "Fast red blink",
 		meaning:
 			"A CAN bus is unavailable or down, or the controller is in brownout. The OLED shows a health box per CAN bus.",
-		steps: [
-			"Read the OLED. A single flashing pixel means that bus is unavailable, an empty box means the bus is up but down, a blinking box means it is healthy.",
-			"For a down bus, check CANH and CANL wiring and termination on that bus, and look for a shorted device.",
-			{ kind: "check", text: "Still a fast red blink?", yes: "Continue.", no: "Problem solved." },
-			"Check battery voltage. The default brownout is 6.75 V, recovery 7.5 V.",
-			"Swap the battery and check the main power connections.",
-			"Power cycle.",
-			{
-				kind: "check",
-				text: "Still a fast red blink?",
-				yes: "Recheck the CAN buses on the OLED health boxes.",
-				no: "Problem solved.",
-			},
-		],
+		ref: { tree: "systemcore", node: "can-or-brownout" },
 		source: SC_OS,
 	},
 } as const satisfies Record<string, StatusLightHelp>;

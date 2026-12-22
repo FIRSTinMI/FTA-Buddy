@@ -2,6 +2,7 @@
 	import Icon from "@iconify/svelte";
 	import { Badge, Button } from "flowbite-svelte";
 	import { formatTimeNoAgoHourMins } from "../../../shared/formatTime";
+	import { autoEventLabel } from "../../../shared/issue-severity";
 	import type { MatchEvent, MatchEventIssueDetail } from "../../../shared/types";
 	import { trpc } from "../main";
 	import { navigate } from "../router";
@@ -167,7 +168,9 @@
 {#if compact}
 	<div class="flex items-center gap-1 text-xs py-0.5">
 		{#each issueList as detail}
-			<Badge color={ISSUE_COLORS[detail.issue] ?? "gray"} class="text-[10px]">{detail.issue}</Badge>
+			<Badge color={ISSUE_COLORS[detail.issue] ?? "gray"} class="text-[10px]"
+				>{autoEventLabel(detail.issue)}</Badge
+			>
 		{/each}
 		{#if isBypass && bypassGroup && bypassGroup.length > 1}
 			<span class="text-gray-400">{bypassGroup.length} matches</span>
@@ -226,7 +229,7 @@
 						>
 					{/if}
 					{#each issueList as detail}
-						<Badge color={ISSUE_COLORS[detail.issue] ?? "gray"}>{detail.issue}</Badge>
+						<Badge color={ISSUE_COLORS[detail.issue] ?? "gray"}>{autoEventLabel(detail.issue)}</Badge>
 					{/each}
 					{#if bypassGroup && bypassGroup.length > 1}
 						{#each bypassGroup as bp}
@@ -268,7 +271,7 @@
 				{:else}
 					{#each issueList as detail}
 						<p>
-							{detail.issue} for {formatDuration(detail.duration)} total
+							{autoEventLabel(detail.issue)} for {formatDuration(detail.duration)} total
 							{#if detail.start_time !== null && detail.end_time !== null}
 								({detail.start_time.toFixed(0)}s → {detail.end_time.toFixed(0)}s match time)
 							{/if}

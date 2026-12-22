@@ -1,5 +1,6 @@
 // docs/troubleshooting/notes/*.md -> source "note". The folder is the source of truth:
-// every run replaces the whole "note" source so a deleted file disappears from search.
+// every run replaces the file notes ("note:" keys) so a deleted file disappears from search.
+// The distiller's summaries share the "note" source under "distill:" keys and are left alone.
 //
 // File format:
 //   ---
@@ -12,9 +13,10 @@
 import "dotenv/config";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, join } from "node:path";
-import { connect } from "../../src/db/db";
-import type { TroubleshootChunkInsert } from "../../src/db/schema";
-import { deleteChunksBySource, upsertChunks } from "../../src/util/troubleshoot/chunks";
+import { and, eq, like } from "drizzle-orm";
+import { connect, db } from "../../src/db/db";
+import { troubleshootChunks, type TroubleshootChunkInsert } from "../../src/db/schema";
+import { upsertChunks } from "../../src/util/troubleshoot/chunks";
 
 export const NOTES_DIR = join(__dirname, "..", "..", "docs", "troubleshooting", "notes");
 
@@ -68,7 +70,9 @@ export function loadNotes(dir = NOTES_DIR): TroubleshootChunkInsert[] {
 async function main() {
 	const notes = loadNotes();
 	await connect();
-	await deleteChunksBySource("note");
+	await db
+		.delete(troubleshootChunks)
+		.where(and(eq(troubleshootChunks.source, "note"), like(troubleshootChunks.source_key, "note:%")));
 	const written = await upsertChunks(notes);
 	console.log(`[notes] ${written} notes loaded from ${NOTES_DIR}`);
 	process.exit(0);

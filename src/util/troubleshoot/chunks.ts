@@ -40,9 +40,6 @@ export async function upsertChunks(rows: TroubleshootChunkInsert[]): Promise<num
 	return written;
 }
 
-export async function deleteChunksBySource(source: TroubleshootChunk["source"]): Promise<void> {
-	await db.delete(troubleshootChunks).where(eq(troubleshootChunks.source, source));
-}
 // #endregion
 
 // #region Search

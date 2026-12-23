@@ -35,6 +35,8 @@ export const VERSIONS: { [key: string]: Version } = {
         <h2 class="font-bold mt-2">Extension v1.26.33</h2>
         <ul>
         <li>Use SignalR off by default</li>
+        <li>Setup wizard keeps the extension's stored settings</li>
+        <li>No FMS team or match log polling during a match when scraping</li>
         </ul>
         `,
 	},

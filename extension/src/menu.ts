@@ -240,7 +240,8 @@ function load() {
 					event: item.event || "2024event",
 					changed: item.changed || new Date().getTime(),
 					enabled: item.enabled ?? false,
-					fieldMonitor: item.fieldMonitor ?? false,
+					// Left unset until chosen, so the setup wizard can apply its own default.
+					fieldMonitor: item.fieldMonitor,
 					useSignalR: item.useSignalR ?? false,
 					fmsApiEnabled: item.fmsApiEnabled ?? true,
 					eventToken: item.eventToken || "",

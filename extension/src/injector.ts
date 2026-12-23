@@ -79,6 +79,17 @@ chrome.storage.local.get(
 			return;
 		}
 
+		// The scraper runs in the page and has no chrome.* access, so relay its field state.
+		window.addEventListener("message", (ev) => {
+			if (ev.source !== window || ev.data?.source !== "fta-buddy-scraper" || ev.data.type !== "fieldState")
+				return;
+			try {
+				chrome.runtime.sendMessage({ type: "fieldState", field: ev.data.field }).catch(() => {});
+			} catch {
+				// The extension was reloaded under this page.
+			}
+		});
+
 		const script = document.createElement("script");
 		script.dataset.host = String(item.url);
 		script.dataset.cloud = String(cloud);

@@ -51,7 +51,7 @@
 	let remoteConfigSupported = $derived(!!activeExtension?.config);
 	let extensionEnabled = $derived(activeExtension?.config?.enabled ?? false);
 	let extensionFieldMonitor = $derived(activeExtension?.config?.fieldMonitor ?? false);
-	let extensionUseSignalR = $derived(activeExtension?.config?.useSignalR ?? true);
+	let extensionUseSignalR = $derived(activeExtension?.config?.useSignalR ?? false);
 	let extensionFmsApiEnabled = $derived(activeExtension?.config?.fmsApiEnabled ?? true);
 	let extensionScoreAutofill = $derived(activeExtension?.config?.scoreAutofill ?? false);
 	let extensionSourceMode = $derived(activeExtension?.config?.sourceMode ?? "fms");
@@ -65,7 +65,7 @@
 	let extensionConfigured = $state(false);
 	let extensionConfigDialogOpen = $state(false);
 	let configFieldMonitor = $state(true);
-	let configUseSignalR = $state(true);
+	let configUseSignalR = $state(false);
 	let configFmsApiEnabled = $state(true);
 	let configScoreAutofill = $state(false);
 
@@ -96,7 +96,7 @@
 
 	function openConfigDialog() {
 		configFieldMonitor = $eventStore.notepadOnly ? false : extensionDetected ? extensionFieldMonitor : true;
-		configUseSignalR = extensionDetected ? extensionUseSignalR : true;
+		configUseSignalR = extensionDetected ? extensionUseSignalR : false;
 		configFmsApiEnabled = extensionDetected ? extensionFmsApiEnabled : true;
 		configScoreAutofill = extensionDetected ? extensionScoreAutofill : false;
 		extensionConfigDialogOpen = true;
@@ -202,7 +202,7 @@
 					{#if remoteConfigSupported && extensionFmsApiEnabled}
 						&middot; {fmsExtensionConnected ? "FMS connected" : "FMS not detected"}
 					{/if}
-					{#if remoteConfigSupported && extensionScoreAutofill}
+					{#if remoteConfigSupported && extensionUseSignalR && extensionScoreAutofill}
 						&middot; Score autofill
 					{/if}
 				</span>

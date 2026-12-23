@@ -12,6 +12,8 @@ The extension acts only as a lightweight data relay. It receives or fetches data
 
 ## SignalR Hubs
 
+The hubs are used only with **Use SignalR** on. It is off by default; the extension then reads the FMS FieldMonitor page.
+
 The extension connects to three SignalR hubs. All connections use automatic reconnect with exponential backoff (capped at 2 min), a 30-second server timeout, and a 15-second keep-alive interval.
 
 ### `fieldMonitorHub`

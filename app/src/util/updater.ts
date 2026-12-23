@@ -3,7 +3,7 @@ import { eventStore } from "../stores/event";
 import { settingsStore } from "../stores/settings";
 import { userStore } from "../stores/user";
 
-export const LATEST_EXTENSION_VERSION = "1.26.32";
+export const LATEST_EXTENSION_VERSION = "1.26.33";
 
 interface Version {
 	changelog?: string;
@@ -30,6 +30,14 @@ export function compareVersions(a: string, b: string): number {
 }
 
 export const VERSIONS: { [key: string]: Version } = {
+	"2.7.13.20": {
+		changelog: `
+        <h2 class="font-bold mt-2">Extension v1.26.33</h2>
+        <ul>
+        <li>Use SignalR off by default</li>
+        </ul>
+        `,
+	},
 	"2.7.13.19": {
 		changelog: `
         <h2 class="font-bold mt-2">Extension v1.26.32</h2>

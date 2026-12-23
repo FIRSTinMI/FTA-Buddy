@@ -113,7 +113,7 @@ function isActive(): boolean {
 	return Boolean(enabled) && !remoteDisabled;
 }
 export let fieldMonitor: boolean = false;
-export let useSignalR: boolean = true;
+export let useSignalR: boolean = false;
 export let sourceMode: "fms" | "cheesy" = "fms";
 export let cheesyPort: number = DEFAULT_CHEESY_PORT;
 export let cloud: boolean;
@@ -242,7 +242,7 @@ async function startInner() {
 						changed: item.changed || new Date().getTime(),
 						enabled: item.enabled ?? false,
 						fieldMonitor: item.fieldMonitor ?? false,
-						useSignalR: item.useSignalR ?? true,
+						useSignalR: item.useSignalR ?? false,
 						fmsApiEnabled: item.fmsApiEnabled ?? true,
 						eventToken: item.eventToken || "",
 						id: item.id || crypto.randomUUID(),
@@ -258,7 +258,7 @@ async function startInner() {
 				enabled = Boolean(item.enabled);
 				remoteDisabled = item.remoteDisabled === true;
 				fieldMonitor = Boolean(item.fieldMonitor);
-				useSignalR = item.useSignalR !== false; // default true
+				useSignalR = item.useSignalR === true; // default false
 				fmsApiEnabled = item.fmsApiEnabled !== false; // default true
 				scoreAutofill = item.scoreAutofill === true; // default false
 				sourceMode = item.sourceMode === "cheesy" ? "cheesy" : "fms"; // default fms

@@ -46,7 +46,7 @@ const appExtensionData = chrome.runtime.getManifest();
 				enabled = Boolean(item.enabled);
 				remoteDisabled = item.remoteDisabled === true;
 				fieldMonitor = Boolean(item.fieldMonitor);
-				useSignalR = item.useSignalR !== false; // default true
+				useSignalR = item.useSignalR === true; // default false
 				fmsApiEnabled = item.fmsApiEnabled !== false; // default true
 				scoreAutofill = item.scoreAutofill === true; // default false
 				sourceMode = item.sourceMode === "cheesy" ? "cheesy" : "fms"; // default fms

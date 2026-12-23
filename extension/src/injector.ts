@@ -23,7 +23,7 @@ chrome.storage.local.get(
 		let cloud = Boolean(item.cloud);
 		let changed = Number(item.changed);
 		let fieldMonitor = Boolean(item.fieldMonitor);
-		let useSignalR = item.useSignalR !== false; // default true
+		let useSignalR = item.useSignalR === true; // default false
 		let useDev = Boolean(item.useDev);
 		let eventToken = String(item.eventToken);
 		let expired = changed + 1000 * 60 * 60 * 24 * 4 < new Date().getTime();

@@ -26,9 +26,15 @@ The setup page shows two status indicators:
 
 You must have **FTA permission** before running this software on the FMS network.
 
+### Use SignalR
+
+**Use SignalR** is off by default. The extension reads live field data from the FMS FieldMonitor page, so keep that page open on the FMS computer.
+
+When on, the extension connects to the FMS SignalR hubs. FMS note sync from the FTA App into FTA Buddy and Score Autofill need it on.
+
 ### Notepad Only Mode
 
-If you don't want the extension to connect to SignalR enable **Notepad Only Mode** on this step. In this mode:
+To run without live field data, turn **Field Monitor** off on this step. In this mode:
 
 - The SignalR field monitor connection is disabled.
 - The Field Monitor and live station data won't be available.

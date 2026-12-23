@@ -13,7 +13,7 @@
 	let teams: number[] = [];
 	let waitingForFirstConnectionTest = $state(true);
 	let fieldMonitor = $state(!$hostWizardStore.notepadOnly);
-	let useSignalR = $state($hostWizardStore.useSignalR ?? true);
+	let useSignalR = $state($hostWizardStore.useSignalR ?? false);
 	let fmsApiEnabled = $state($hostWizardStore.fmsApiEnabled ?? true);
 	let scoreAutofill = $state($hostWizardStore.scoreAutofill ?? false);
 	let sourceMode = $state<"fms" | "cheesy">($hostWizardStore.sourceMode ?? "fms");

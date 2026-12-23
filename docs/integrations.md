@@ -14,13 +14,15 @@ FTA Buddy can sync notes bi-directionally with the **official FMS FTA App** in r
 - Notes created in the FTA App appear in FTA Buddy.
 - Edits and resolutions sync both ways.
 
+Sync from the FTA App into FTA Buddy needs **Use SignalR** on.
+
 ### Setup
 
 1. In Event Settings, open the **FMS / FTA App** integration section.
 2. Enter the **FMS event password** (provided by FIRST for the event).
 3. The integration status indicator shows whether the connection is active.
 
-The browser extension handles the connection to the FTA App via the `ftaAppHub` SignalR hub on FMS.
+The browser extension handles the connection to the FTA App. **Use SignalR** is off by default. Notes from FTA Buddy reach the FTA App either way. Notes from the FTA App reach FTA Buddy only with **Use SignalR** on (`ftaAppHub` hub).
 
 ---
 

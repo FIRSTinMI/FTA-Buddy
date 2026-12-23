@@ -240,8 +240,9 @@ function load() {
 					event: item.event || "2024event",
 					changed: item.changed || new Date().getTime(),
 					enabled: item.enabled ?? false,
-					fieldMonitor: item.fieldMonitor ?? false,
-					useSignalR: item.useSignalR ?? true,
+					// Left unset until chosen, so the setup wizard can apply its own default.
+					fieldMonitor: item.fieldMonitor,
+					useSignalR: item.useSignalR ?? false,
 					fmsApiEnabled: item.fmsApiEnabled ?? true,
 					eventToken: item.eventToken || "",
 				};
@@ -255,7 +256,7 @@ function load() {
 			eventInput.value = String(item.event);
 			enabledInput.checked = Boolean(item.enabled);
 			fieldMonitorInput.checked = Boolean(item.fieldMonitor);
-			useSignalRInput.checked = item.useSignalR !== false; // default true
+			useSignalRInput.checked = item.useSignalR === true; // default false
 			fmsApiEnabledInput.checked = item.fmsApiEnabled !== false; // default true
 			scoreAutofillInput.checked = item.scoreAutofill === true; // default false
 			signalRRow.style.display = Boolean(item.fieldMonitor) ? "flex" : "none";

@@ -609,6 +609,9 @@ async function postFrame() {
 
 		// Trigger cycle time tracking and match log upload on state transitions (mirrors signalR.ts)
 		if (prev !== cur) {
+			// The background skips FMS polling during a match; the injector relays this to it.
+			window.postMessage({ source: "fta-buddy-scraper", type: "fieldState", field: cur }, "*");
+
 			const cycleArgs = {
 				eventToken: eventToken!,
 				matchNumber: frame.match ?? 0,

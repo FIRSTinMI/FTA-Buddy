@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Button, Indicator, Input, Select, Toggle } from "flowbite-svelte";
 	import { onMount } from "svelte";
+	import type { ExtensionConfig } from "../../../../shared/types";
 	import { navigate } from "../../router";
 	import { hostWizardStore } from "../../stores/hostWizard";
 	import { LATEST_EXTENSION_VERSION } from "../../util/updater";
@@ -13,28 +14,34 @@
 	let teams: number[] = [];
 	let waitingForFirstConnectionTest = $state(true);
 	let fieldMonitor = $state(!$hostWizardStore.notepadOnly);
-	let useSignalR = $state($hostWizardStore.useSignalR ?? true);
+	let useSignalR = $state($hostWizardStore.useSignalR ?? false);
 	let fmsApiEnabled = $state($hostWizardStore.fmsApiEnabled ?? true);
 	let scoreAutofill = $state($hostWizardStore.scoreAutofill ?? false);
 	let sourceMode = $state<"fms" | "cheesy">($hostWizardStore.sourceMode ?? "fms");
 	// Cheesy Arena's IP is fixed by FRC convention (10.0.100.5); only the port is configurable.
 	let cheesyPort = $state($hostWizardStore.cheesyPort ?? 8080);
 
-	$effect(() => {
-		window.postMessage(
-			{
-				source: "page",
-				type: "enable",
-				fieldMonitor,
-				useSignalR,
-				fmsApiEnabled,
-				scoreAutofill,
-				sourceMode,
-				cheesyPort,
-			},
-			"*",
-		);
-	});
+	/** Settings changed on this page; the extension's stored values no longer replace them. */
+	const changed = new Set<string>();
+
+	/** Turns the extension on. Carries only the settings passed, so nothing stored is overwritten. */
+	function sendEnable(settings: ExtensionConfig = {}) {
+		window.postMessage({ source: "page", type: "enable", ...settings }, "*");
+	}
+
+	function changeSetting(settings: ExtensionConfig) {
+		for (const key of Object.keys(settings)) changed.add(key);
+		sendEnable(settings);
+	}
+
+	function showStored(stored: ExtensionConfig) {
+		if (!changed.has("fieldMonitor")) fieldMonitor = stored.fieldMonitor ?? fieldMonitor;
+		if (!changed.has("useSignalR")) useSignalR = stored.useSignalR ?? useSignalR;
+		if (!changed.has("fmsApiEnabled")) fmsApiEnabled = stored.fmsApiEnabled ?? fmsApiEnabled;
+		if (!changed.has("scoreAutofill")) scoreAutofill = stored.scoreAutofill ?? scoreAutofill;
+		if (!changed.has("sourceMode")) sourceMode = stored.sourceMode ?? sourceMode;
+		if (!changed.has("cheesyPort")) cheesyPort = stored.cheesyPort ?? cheesyPort;
+	}
 
 	// Friendly name for the selected field system (the detection indicator uses it).
 	let fieldSystemName = $derived(sourceMode === "cheesy" ? "Cheesy Arena" : "FMS");
@@ -61,6 +68,8 @@
 			extensionEnabled = event.data.enabled;
 			fmsDetected = event.data.fms;
 			teams = event.data.teams ?? [];
+			// Extensions before 1.26.33 send no `stored`, and their `fieldMonitor: false` may be an unset default.
+			showStored(event.data.stored ?? { ...event.data, fieldMonitor: event.data.fieldMonitor || undefined });
 
 			if (fmsDetected) window.postMessage({ source: "page", type: "getEventCode" }, "*");
 		}
@@ -76,6 +85,7 @@
 	}
 
 	onMount(() => {
+		sendEnable();
 		window.postMessage({ source: "page", type: "ping" }, "*");
 		setTimeout(() => {
 			if (!extensionDetected) window.postMessage({ source: "page", type: "ping" }, "*");
@@ -139,23 +149,7 @@
 				{:else}
 					<Indicator color="yellow" class="my-auto" />
 					<span class="text-yellow-300">Extension Not Enabled</span>
-					<button
-						class="text-blue-400 hover:underline"
-						onclick={() =>
-							window.postMessage(
-								{
-									source: "page",
-									type: "enable",
-									fieldMonitor,
-									useSignalR,
-									fmsApiEnabled,
-									scoreAutofill,
-									sourceMode,
-									cheesyPort,
-								},
-								"*",
-							)}>Enable</button
-					>
+					<button class="text-blue-400 hover:underline" onclick={() => sendEnable()}>Enable</button>
 				{/if}
 			{:else}
 				<Indicator color="red" class="my-auto" />
@@ -194,7 +188,7 @@
 						FMS.
 					</p>
 				</div>
-				<Select bind:value={sourceMode} class="w-44 shrink-0">
+				<Select bind:value={sourceMode} onchange={() => changeSetting({ sourceMode })} class="w-44 shrink-0">
 					<option value="fms">FMS</option>
 					<option value="cheesy">Cheesy Arena</option>
 				</Select>
@@ -210,7 +204,15 @@
 						</p>
 					</div>
 					<div class="w-28 shrink-0">
-						<Input type="number" min="1" max="65535" bind:value={cheesyPort} placeholder="8080" />
+						<Input
+							type="number"
+							min="1"
+							max="65535"
+							bind:value={cheesyPort}
+							oninput={() => changed.add("cheesyPort")}
+							onchange={() => changeSetting({ cheesyPort })}
+							placeholder="8080"
+						/>
 					</div>
 				</div>
 			{/if}
@@ -226,7 +228,7 @@
 						and cycle timing.
 					</p>
 				</div>
-				<Toggle bind:checked={fieldMonitor} class="shrink-0" />
+				<Toggle bind:checked={fieldMonitor} onchange={() => changeSetting({ fieldMonitor })} class="shrink-0" />
 			</div>
 
 			{#if fieldMonitor && sourceMode === "fms"}
@@ -239,14 +241,18 @@
 							FieldMonitor page instead.
 						</p>
 					</div>
-					<Toggle bind:checked={useSignalR} class="shrink-0" />
+					<Toggle bind:checked={useSignalR} onchange={() => changeSetting({ useSignalR })} class="shrink-0" />
 				</div>
 			{/if}
 
 			{#if fieldMonitor && useSignalR && sourceMode === "fms"}
 				<div class="flex items-center justify-between gap-4 border-t border-neutral-700 pt-3">
 					<p class="font-semibold text-left min-w-0">Fill "Not Set" scores in Test/Practice matches</p>
-					<Toggle bind:checked={scoreAutofill} class="shrink-0" />
+					<Toggle
+						bind:checked={scoreAutofill}
+						onchange={() => changeSetting({ scoreAutofill })}
+						class="shrink-0"
+					/>
 				</div>
 			{/if}
 		</div>
@@ -261,7 +267,11 @@
 						schedule data falls back to The Blue Alliance and match logs will not be captured.
 					</p>
 				</div>
-				<Toggle bind:checked={fmsApiEnabled} class="shrink-0" />
+				<Toggle
+					bind:checked={fmsApiEnabled}
+					onchange={() => changeSetting({ fmsApiEnabled })}
+					class="shrink-0"
+				/>
 			</div>
 		</div>
 	</div>

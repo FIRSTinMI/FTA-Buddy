@@ -23,7 +23,7 @@ chrome.storage.local.get(
 		let cloud = Boolean(item.cloud);
 		let changed = Number(item.changed);
 		let fieldMonitor = Boolean(item.fieldMonitor);
-		let useSignalR = item.useSignalR !== false; // default true
+		let useSignalR = item.useSignalR === true; // default false
 		let useDev = Boolean(item.useDev);
 		let eventToken = String(item.eventToken);
 		let expired = changed + 1000 * 60 * 60 * 24 * 4 < new Date().getTime();
@@ -78,6 +78,17 @@ chrome.storage.local.get(
 			console.log("Using SignalR, not injecting scraper");
 			return;
 		}
+
+		// The scraper runs in the page and has no chrome.* access, so relay its field state.
+		window.addEventListener("message", (ev) => {
+			if (ev.source !== window || ev.data?.source !== "fta-buddy-scraper" || ev.data.type !== "fieldState")
+				return;
+			try {
+				chrome.runtime.sendMessage({ type: "fieldState", field: ev.data.field }).catch(() => {});
+			} catch {
+				// The extension was reloaded under this page.
+			}
+		});
 
 		const script = document.createElement("script");
 		script.dataset.host = String(item.url);

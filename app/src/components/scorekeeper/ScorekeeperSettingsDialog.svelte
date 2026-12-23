@@ -38,7 +38,7 @@
 	let extensionEnabled = $derived(activeExtension?.config?.enabled ?? false);
 	let signalRMode = $derived(
 		(activeExtension?.config?.fieldMonitor ?? false) &&
-			(activeExtension?.config?.useSignalR ?? true) &&
+			(activeExtension?.config?.useSignalR ?? false) &&
 			(activeExtension?.config?.sourceMode ?? "fms") === "fms",
 	);
 	let scoreAutofill = $derived(activeExtension?.config?.scoreAutofill ?? false);

@@ -46,7 +46,7 @@ const appExtensionData = chrome.runtime.getManifest();
 				enabled = Boolean(item.enabled);
 				remoteDisabled = item.remoteDisabled === true;
 				fieldMonitor = Boolean(item.fieldMonitor);
-				useSignalR = item.useSignalR !== false; // default true
+				useSignalR = item.useSignalR === true; // default false
 				fmsApiEnabled = item.fmsApiEnabled !== false; // default true
 				scoreAutofill = item.scoreAutofill === true; // default false
 				sourceMode = item.sourceMode === "cheesy" ? "cheesy" : "fms"; // default fms
@@ -63,8 +63,19 @@ const appExtensionData = chrome.runtime.getManifest();
 		if (changes.remoteDisabled) remoteDisabled = changes.remoteDisabled.newValue === true;
 	});
 
-	function sendPong(extra?: Record<string, any>) {
+	async function sendPong(extra?: Record<string, any>) {
+		// Only the keys that exist in storage, so the setup wizard can tell a
+		// chosen value from an unset one. Read fresh: the popup changes these too.
+		const stored = await chrome.storage.local.get([
+			"fieldMonitor",
+			"useSignalR",
+			"fmsApiEnabled",
+			"scoreAutofill",
+			"sourceMode",
+			"cheesyPort",
+		]);
 		window.postMessage({
+			stored,
 			source: "ext",
 			version: appExtensionData.version,
 			type: "pong",

@@ -14,7 +14,8 @@ import { FmsSource } from "./sources/fmsSource";
 import type { FieldDataSource } from "./sources/types";
 import { trpc, updateValues } from "./trpc";
 import { installWorkerErrorReporting } from "./error-reporter";
-import { MatchState, MatchStateMap } from "../../shared/types";
+import { MatchStateMap } from "../../shared/types";
+import { isFieldRunning, type ScrapedFieldState } from "../../shared/match-running";
 import type {
 	ExtensionConfig,
 	ExtensionConfigDelivery,
@@ -113,7 +114,7 @@ function isActive(): boolean {
 	return Boolean(enabled) && !remoteDisabled;
 }
 export let fieldMonitor: boolean = false;
-export let useSignalR: boolean = true;
+export let useSignalR: boolean = false;
 export let sourceMode: "fms" | "cheesy" = "fms";
 export let cheesyPort: number = DEFAULT_CHEESY_PORT;
 export let cloud: boolean;
@@ -129,6 +130,9 @@ let renewedChanged = 0;
 export let powerMonitorEnabled: boolean = false;
 /** First three octets of the /24 the monitors live on. The event network by default. */
 export let powerSubnet: string = DEFAULT_SUBNET_PREFIX;
+
+/** Last field state the FMS page scraper reported (scraping mode only). */
+let scrapedField: ScrapedFieldState | undefined;
 
 export let fmsApi: boolean = false;
 export let fmsApiEnabled: boolean = true;
@@ -241,8 +245,9 @@ async function startInner() {
 						event: item.event || "2024event",
 						changed: item.changed || new Date().getTime(),
 						enabled: item.enabled ?? false,
-						fieldMonitor: item.fieldMonitor ?? false,
-						useSignalR: item.useSignalR ?? true,
+						// Left unset until chosen, so the setup wizard can apply its own default.
+						fieldMonitor: item.fieldMonitor,
+						useSignalR: item.useSignalR ?? false,
 						fmsApiEnabled: item.fmsApiEnabled ?? true,
 						eventToken: item.eventToken || "",
 						id: item.id || crypto.randomUUID(),
@@ -258,7 +263,7 @@ async function startInner() {
 				enabled = Boolean(item.enabled);
 				remoteDisabled = item.remoteDisabled === true;
 				fieldMonitor = Boolean(item.fieldMonitor);
-				useSignalR = item.useSignalR !== false; // default true
+				useSignalR = item.useSignalR === true; // default false
 				fmsApiEnabled = item.fmsApiEnabled !== false; // default true
 				scoreAutofill = item.scoreAutofill === true; // default false
 				sourceMode = item.sourceMode === "cheesy" ? "cheesy" : "fms"; // default fms
@@ -281,6 +286,10 @@ async function startInner() {
 	// Point the server client at the configured server before any gate below, so
 	// the heartbeat reaches the right server even while disabled. Storage read only.
 	await updateValues();
+
+	// A restarted service worker must know about a match already running before it polls.
+	const session = await chrome.storage.session.get("scrapedField");
+	scrapedField ??= session.scrapedField as ScrapedFieldState | undefined;
 
 	if (!isActive()) {
 		console.log(remoteDisabled ? "Switched off for this event by an admin" : "Not enabled");
@@ -719,6 +728,15 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
 		return false;
 	}
 
+	// Field state relayed from the FMS page scraper by the `injector` content script.
+	if (msg?.type === "fieldState") {
+		if (typeof msg.field === "number" && msg.field in MatchStateMap) {
+			scrapedField = { field: msg.field, at: Date.now() };
+			chrome.storage.session.set({ scrapedField });
+		}
+		return false;
+	}
+
 	if (msg?.type === "ping") {
 		pingFMS().then((fms) => {
 			sendResponse({
@@ -1107,7 +1125,13 @@ async function sendAlliances() {
 }
 
 function isMatchRunning(): boolean {
-	return fieldMonitor && !!source && MatchStateMap[source.frame.field] === MatchState.RUNNING;
+	if (!fieldMonitor || !source) return false;
+	return isFieldRunning({
+		scraping: realtimeFeed === "scraping",
+		sourceField: source.frame.field,
+		scraped: scrapedField,
+		now: Date.now(),
+	});
 }
 
 async function pollTeams() {
